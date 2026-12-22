@@ -22,7 +22,12 @@ export const navGroups: NavGroup[] = [
 		title: "Crowdfunding",
 		items: [
 			{ label: "Overview", icon: "ph--house", href: "/", current: true },
-			{ label: "Campaign", icon: "ph--megaphone", href: "#", badge: "24" },
+			{
+				label: "Campaign",
+				icon: "ph--megaphone",
+				href: "/campaigns",
+				badge: "24",
+			},
 			{
 				label: "Verifikasi KYC / KYB",
 				icon: "ph--identification-card",

@@ -1,14 +1,26 @@
+import { Link, useRouterState } from "@tanstack/react-router";
 import { SidebarBase, SidebarOverlayElement } from "#/components/jk/sidebar";
 import { type NavItem, navGroups } from "#/data/analytics";
 import { BrandLogo } from "./brand-logo";
 
-function SidebarNavItem({ item }: { item: NavItem }) {
+function SidebarNavItem({
+	item,
+	pathname,
+}: {
+	item: NavItem;
+	pathname: string;
+}) {
+	const isCurrent =
+		item.href !== "#" &&
+		(item.href === "/" ? pathname === "/" : pathname.startsWith(item.href));
+
 	return (
 		<li>
-			<a
-				href={item.href}
-				aria-current={item.current ? "page" : undefined}
-				className="flex h-8 items-center gap-2 rounded-lg border border-transparent px-2.5 text-sm text-muted-foreground transition-colors hover:bg-(--overlay-light) hover:text-foreground aria-[current=page]:border-border aria-[current=page]:bg-card aria-[current=page]:text-foreground aria-[current=page]:shadow-xs"
+			<Link
+				to={item.href === "#" ? "/" : item.href}
+				disabled={item.href === "#"}
+				aria-current={isCurrent ? "page" : undefined}
+				className="flex h-8 items-center gap-2 rounded-lg border border-transparent px-2.5 text-sm text-muted-foreground transition-colors hover:bg-(--overlay-light) hover:text-foreground aria-[current=page]:border-border aria-[current=page]:bg-card aria-[current=page]:text-foreground aria-[current=page]:shadow-xs data-disabled:pointer-events-none data-disabled:opacity-75"
 			>
 				<span
 					aria-hidden="true"
@@ -20,12 +32,14 @@ function SidebarNavItem({ item }: { item: NavItem }) {
 						{item.badge}
 					</span>
 				)}
-			</a>
+			</Link>
 		</li>
 	);
 }
 
 export function AppSidebar() {
+	const pathname = useRouterState({ select: (s) => s.location.pathname });
+
 	return (
 		<>
 			<SidebarOverlayElement className="invisible opacity-0 transition-all duration-200 ease-linear fx-open:visible fx-open:opacity-100 md:hidden" />
@@ -53,7 +67,11 @@ export function AppSidebar() {
 							</h2>
 							<ul className="flex flex-col gap-0.5">
 								{group.items.map((item) => (
-									<SidebarNavItem key={item.label} item={item} />
+									<SidebarNavItem
+										key={item.label}
+										item={item}
+										pathname={pathname}
+									/>
 								))}
 							</ul>
 						</section>

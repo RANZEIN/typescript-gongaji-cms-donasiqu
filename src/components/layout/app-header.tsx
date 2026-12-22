@@ -1,3 +1,4 @@
+import { Link, useRouterState } from "@tanstack/react-router";
 import { Avatar } from "#/components/jk/avatar";
 import { Button } from "#/components/jk/button";
 import { Input, InputGroup, InputLeading } from "#/components/jk/input";
@@ -26,7 +27,15 @@ const themes: { id: ThemeMode; label: string; icon: string }[] = [
 	{ id: "system", label: "System", icon: "ph--desktop" },
 ];
 
+const ROUTE_TITLES: Record<string, string> = {
+	"/": "Overview",
+	"/campaigns": "Campaign",
+};
+
 function Breadcrumb() {
+	const pathname = useRouterState({ select: (s) => s.location.pathname });
+	const pageLabel = ROUTE_TITLES[pathname] ?? "Overview";
+
 	return (
 		<nav aria-label="Breadcrumb" className="min-w-0">
 			<ol className="flex items-center gap-1 text-sm">
@@ -35,12 +44,12 @@ function Breadcrumb() {
 						aria-hidden="true"
 						className="iconify ph--squares-four-fill size-3.5"
 					/>
-					<a
-						href="/"
+					<Link
+						to="/"
 						className="transition-colors duration-150 hover:text-foreground"
 					>
 						Super Admin
-					</a>
+					</Link>
 					<span
 						aria-hidden="true"
 						className="iconify ph--caret-right size-3.5 text-subtitle-foreground"
@@ -51,7 +60,7 @@ function Breadcrumb() {
 						aria-current="page"
 						className="truncate text-subtitle-foreground"
 					>
-						Overview
+						{pageLabel}
 					</span>
 				</li>
 			</ol>
