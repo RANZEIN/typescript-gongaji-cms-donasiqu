@@ -48,12 +48,12 @@ export function AutomationRateCard() {
 				{workflowRates.map((w) => (
 					<li
 						key={w.name}
-						className="flex flex-col gap-1.5 py-2 text-sm sm:flex-row sm:items-center sm:gap-3"
+						className="flex flex-col gap-1.5 py-2 text-sm xl:flex-row xl:items-center xl:gap-3"
 					>
-						{/* Sur mobile, le nom et les chiffres passent au-dessus de la barre. */}
-						<div className="flex items-center justify-between gap-3 sm:w-48 sm:shrink-0">
-							<span className="truncate text-foreground">{w.name}</span>
-							<span className="text-muted-foreground tabular-nums sm:hidden">
+						{/* Di bawah xl (termasuk lg yang kolomnya sempit), nama dan angka di atas bar agar tidak overflow. */}
+						<div className="flex items-center justify-between gap-3 xl:w-44 xl:shrink-0">
+							<span className="min-w-0 truncate text-foreground">{w.name}</span>
+							<span className="shrink-0 text-muted-foreground tabular-nums xl:hidden">
 								<span className="text-foreground">{w.rate}%</span> ·{" "}
 								{numberFormat.format(w.runs)} donatur
 							</span>
@@ -65,10 +65,10 @@ export function AutomationRateCard() {
 							variant={tone(w.rate)}
 							className="min-w-0 flex-1"
 						/>
-						<span className="hidden w-12 text-right text-foreground tabular-nums sm:block">
+						<span className="hidden w-12 shrink-0 text-right text-foreground tabular-nums xl:block">
 							{w.rate}%
 						</span>
-						<span className="hidden w-26 text-right text-muted-foreground tabular-nums sm:block">
+						<span className="hidden w-26 shrink-0 text-right text-muted-foreground tabular-nums xl:block">
 							{numberFormat.format(w.runs)} donatur
 						</span>
 					</li>

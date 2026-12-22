@@ -25,7 +25,7 @@ function tickClasses(ticks: Kpi["ticks"]) {
  */
 export function KpiCard({ kpi }: { kpi: Kpi }) {
 	return (
-		<article className="relative h-33 overflow-hidden rounded-xl bg-card ring-1 ring-border">
+		<article className="relative min-h-33 overflow-hidden rounded-xl bg-card pb-10 ring-1 ring-border">
 			{/* Filet d'accent : de 27px du haut jusqu'au bas de la jauge, point en tete. */}
 			<span
 				aria-hidden="true"
@@ -45,7 +45,7 @@ export function KpiCard({ kpi }: { kpi: Kpi }) {
 						<h3 className="text-sm font-medium text-muted-foreground">
 							{kpi.label}
 						</h3>
-						<p className="flex items-center gap-2 text-sm">
+						<p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm">
 							<span className="text-title-foreground tabular-nums">
 								{kpi.value}
 							</span>

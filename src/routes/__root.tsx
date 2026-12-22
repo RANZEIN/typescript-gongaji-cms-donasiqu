@@ -40,9 +40,9 @@ function AuthenticatedShell({ children }: { children: ReactNode }) {
 	return (
 		<SidebarProvider>
 			<AppSidebar />
-			<div className="flex min-h-dvh flex-col md:pl-64">
+			<div className="flex min-h-dvh min-w-0 flex-col overflow-x-hidden md:pl-64">
 				<AppHeader />
-				<main className="flex-1 p-4 sm:p-5">{children}</main>
+				<main className="min-w-0 flex-1 p-4 sm:p-5">{children}</main>
 			</div>
 		</SidebarProvider>
 	);

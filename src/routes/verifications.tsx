@@ -120,7 +120,7 @@ function VerificationsPage() {
 	}
 
 	return (
-		<div className="mx-auto flex max-w-7xl flex-col gap-4">
+		<div className="mx-auto flex w-full max-w-7xl min-w-0 flex-col gap-4">
 			{/* Page Header */}
 			<div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
 				<div className="flex flex-col gap-1">
@@ -170,7 +170,7 @@ function VerificationsPage() {
 					</div>
 
 					<div className="flex flex-wrap items-center gap-2 xl:flex-nowrap">
-						<div className="min-w-48 flex-1 xl:w-60 xl:flex-none">
+						<div className="w-full sm:min-w-48 sm:flex-1 xl:w-60 xl:flex-none">
 							<InputGroup size="sm" className="rounded-[10px]">
 								<InputLeading absolute>
 									<span
@@ -193,7 +193,7 @@ function VerificationsPage() {
 							aria-label="Filter status verifikasi"
 							selectedKey={statusFilter}
 							onSelectionChange={(k) => setStatusFilter(String(k))}
-							className="min-w-36 flex-1 sm:w-40 sm:flex-none"
+							className="min-w-0 flex-1 sm:w-40 sm:flex-none"
 						>
 							<SelectTrigger size="sm" />
 							<SelectContent items={statusFilters}>
@@ -205,7 +205,7 @@ function VerificationsPage() {
 							aria-label="Filter tipe mitra"
 							selectedKey={typeFilter}
 							onSelectionChange={(k) => setTypeFilter(String(k))}
-							className="min-w-40 flex-1 sm:w-44 sm:flex-none"
+							className="min-w-0 flex-1 sm:w-44 sm:flex-none"
 						>
 							<SelectTrigger size="sm" />
 							<SelectContent items={typeFilters}>

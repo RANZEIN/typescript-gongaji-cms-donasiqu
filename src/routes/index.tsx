@@ -11,7 +11,7 @@ export const Route = createFileRoute("/")({ component: AnalyticsPage });
 
 function AnalyticsPage() {
 	return (
-		<div className="mx-auto flex max-w-7xl flex-col gap-4">
+		<div className="mx-auto flex w-full max-w-7xl min-w-0 flex-col gap-4">
 			<PageHeader />
 
 			<section

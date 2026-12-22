@@ -99,7 +99,7 @@ function CampaignsPage() {
 	}
 
 	return (
-		<div className="mx-auto flex max-w-7xl flex-col gap-4">
+		<div className="mx-auto flex w-full max-w-7xl min-w-0 flex-col gap-4">
 			{/* Page Header — konsisten dengan PageHeader Overview */}
 			<div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
 				<div className="flex flex-col gap-1">
@@ -151,7 +151,7 @@ function CampaignsPage() {
 					</div>
 
 					<div className="flex flex-wrap items-center gap-2 xl:flex-nowrap">
-						<div className="min-w-48 flex-1 xl:w-60 xl:flex-none">
+						<div className="w-full sm:min-w-48 sm:flex-1 xl:w-60 xl:flex-none">
 							<InputGroup size="sm" className="rounded-[10px]">
 								<InputLeading absolute>
 									<span
@@ -174,7 +174,7 @@ function CampaignsPage() {
 							aria-label="Filter status"
 							selectedKey={statusFilter}
 							onSelectionChange={(k) => setStatusFilter(String(k))}
-							className="min-w-36 flex-1 sm:w-40 sm:flex-none"
+							className="min-w-0 flex-1 sm:w-40 sm:flex-none"
 						>
 							<SelectTrigger size="sm" />
 							<SelectContent items={statusFilters}>
@@ -186,7 +186,7 @@ function CampaignsPage() {
 							aria-label="Filter kategori"
 							selectedKey={categoryFilter}
 							onSelectionChange={(k) => setCategoryFilter(String(k))}
-							className="min-w-40 flex-1 sm:w-44 sm:flex-none"
+							className="min-w-0 flex-1 sm:w-44 sm:flex-none"
 						>
 							<SelectTrigger size="sm" />
 							<SelectContent items={categoryFilters}>

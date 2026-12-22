@@ -45,4 +45,3 @@ export function useFontSize() {
 
 	return { fontSize, setFontSize };
 }
-

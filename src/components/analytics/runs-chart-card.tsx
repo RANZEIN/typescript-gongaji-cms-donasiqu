@@ -40,7 +40,7 @@ function Legend() {
 
 export function RunsChartCard() {
 	return (
-		<Card className="flex min-w-0 flex-col">
+		<Card className="flex min-w-0 flex-col overflow-hidden">
 			<CardHeading
 				title="Aktivitas donasi harian"
 				description={`${numberFormat.format(totalRuns)} transaksi · harian`}
