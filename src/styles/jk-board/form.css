@@ -1,0 +1,235 @@
+/* Focus d'un champ : un contour plein de 1px dans la couleur de focus, et un
+ * halo de 3px colle contre lui (sans espace blanc entre les deux, qui faisait
+ * trois couches). */
+@utility ui-form-ring-base {
+	@apply outline outline-transparent ring-transparent ring-3;
+}
+
+@utility ui-form-ring {
+	@apply focus:ring-(--focus-ring) focus:outline-(--ui-input-focus-outline);
+}
+
+@utility ui-input-opt-ring {
+	@apply data-[active=true]:ring-(--focus-ring) data-[active=true]:outline-(--ui-input-focus-outline) hover:outline-(--ui-input-focus-outline);
+}
+
+@utility ui-input-opt-ring-danger {
+	@apply data-[active=true]:aria-invalid:ring-destructive/20 data-[active=true]:aria-invalid:outline-(--ui-input-invalid-outline);
+}
+
+@utility ui-form-input {
+	@apply disabled:hover:cursor-not-allowed disabled:opacity-60 transition-[color,background-color,border-color,outline-color,box-shadow,opacity] ease-(--ease-out) duration-(--duration-fast);
+}
+
+@utility ui-form-outline {
+	@apply outline-offset-0 focus:outline-offset-0 focus:border-transparent;
+}
+
+@utility ui-form-otp-outline {
+	@apply outline-offset-0 data-[active=true]:outline-offset-0 data-[active=true]:border-transparent;
+}
+
+@utility ui-form-group-base {
+	@apply w-full data-invalide:outline-(--ui-input-invalid-outline);
+
+	& input,
+	& select {
+		@apply flex-1 placeholder-(--ui-input-place-holder) leading-6;
+	}
+}
+
+@utility ui-form-group {
+	@apply has-disabled:hover:cursor-not-allowed disabled:hover:cursor-not-allowed has-disabled:opacity-60 disabled:opacity-60 outline-offset-0 transition-[color,background-color,border-color,outline-color,box-shadow,opacity] ease-(--ease-out) duration-(--duration-fast);
+
+	& input {
+		@apply outline-none focus:outline-none appearance-none;
+	}
+}
+
+@utility ui-form-group-ring {
+	@apply focus-within:outline-offset-0 focus-within:border-transparent focus-within:outline-(--ui-input-focus-outline) focus-within:ring-(--focus-ring);
+}
+
+@utility ui-input-select-trigger-base {
+	@apply relative flex w-full min-w-0 items-center;
+}
+
+/* Le trigger du Select : le focus est le :focus natif du bouton ; React Aria pose
+ * data-open / data-invalid / data-disabled sur la racine `group/select`. A
+ * l'ouverture le focus passe dans la liste, d'ou le style porte aussi par
+ * data-open. */
+@utility ui-form-select-trigger-ring {
+	@apply focus:outline-offset-0 focus:border-transparent focus:outline-(--ui-input-focus-outline) focus:ring-(--focus-ring) group-data-open/select:outline-offset-0 group-data-open/select:border-transparent group-data-open/select:outline-(--ui-input-focus-outline) group-data-open/select:ring-(--focus-ring);
+}
+
+@utility ui-form-select-trigger-invalid {
+	@apply group-data-invalid/select:border-transparent group-data-invalid/select:outline-(--ui-input-invalid-outline) group-data-invalid/select:focus:ring-destructive/20 group-data-invalid/select:group-data-open/select:outline-(--ui-input-invalid-outline) group-data-invalid/select:group-data-open/select:ring-destructive/20;
+}
+
+@utility ui-form-select-trigger-access {
+	@apply data-disabled:cursor-not-allowed data-disabled:opacity-50 forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText];
+}
+
+@utility ui-form-input-sm {
+	height: var(--field-h-sm);
+	padding-inline: var(--field-px-sm, 0.625rem);
+	font-size: var(--field-fs-sm, var(--field-fs-base));
+}
+
+@utility ui-form-input-md {
+	height: var(--field-h-md);
+	padding-inline: var(--field-px-md, 0.75rem);
+	font-size: var(--field-fs-md, var(--field-fs-base));
+}
+
+@utility ui-form-input-lg {
+	height: var(--field-h-lg);
+	padding-inline: var(--field-px-lg, 0.75rem);
+	font-size: var(--field-fs-lg, var(--field-fs-base));
+}
+
+@utility ui-form-base {
+	@apply appearance-none w-full placeholder-(--ui-input-place-holder) data-invalid:outline-(--ui-input-invalid-outline) leading-6;
+}
+
+@utility ui_color_color_base {
+	@apply bg-(--checkbox-bg) text-(--checkbox-fg);
+}
+
+@utility ui_c_r {
+	@apply outline-offset-0 outline outline-transparent fx-checked:outline-offset-0 fx-checked:border-transparent fx-indeterminate:outline-offset-0 fx-indeterminate:border-transparent fx-checked:outline-(--ui-input-focus-outline) fx-indeterminate:outline-(--ui-input-focus-outline);
+}
+
+@utility ui_c_r-selected {
+	@apply fx-checked:[--checkbox-bg:var(--checkbox-bg-checked)] fx-checked:[--checkbox-fg:var(--checkbox-fg-checked)];
+}
+
+@utility ui-c_r-selected-indeterminate {
+	@apply fx-indeterminate:[--checkbox-bg:var(--checkbox-bg-checked)] fx-indeterminate:[--checkbox-fg:var(--checkbox-fg-checked)];
+}
+
+@utility ui-c_r-ring {
+	@apply ring-transparent ring-offset-transparent fx-focus-visible:ring-(--focus-ring) ring-3 ring-offset-1;
+}
+
+@utility ui_c_r_invalid {
+	@apply border-transparent outline outline-(--invalid-outline) outline-offset-0;
+}
+
+@utility ui-c_r-group {
+	@apply space-y-3 has-[[slot=description]]:space-y-6 has-[[slot=description]]:**:data-[slot=label]:font-medium **:[[slot=description]]:block;
+}
+
+@utility ui-c_r-wrapper {
+	@apply grid gap-y-1 gap-x-3;
+}
+
+@utility ui-c_r-wrapper-indicator {
+	@apply *:data-[slot=indicator]:col-start-1 *:data-[slot=indicator]:row-start-1;
+}
+
+@utility ui-c_r-wrapper-label {
+	@apply *:data-[slot=label]:col-start-2 *:data-[slot=label]:row-start-1;
+}
+
+@utility ui-c_r-wrapper-description {
+	@apply has-[[slot=description]]:**:data-[slot=label]:font-medium *:[[slot=description]]:col-start-2 *:[[slot=description]]:row-start-2;
+}
+
+@utility ui-checkbox-base {
+	@apply in-disabled:bg-muted relative size-(--checkbox-size) *:data-[slot=check-indicator]:size-(--checkbox-indicator-size) isolate flex shrink-0 items-center justify-center;
+}
+
+@utility ui-radio-base {
+	@apply relative isolate size-(--radio-size) flex before:absolute rounded-full before:rounded-full;
+}
+
+@utility ui-radio-indicator {
+	@apply before:top-1/2 before:left-1/2 before:-translate-1/2 before:size-2 before:bg-current;
+}
+
+@utility ui-data-segment-placeholder {
+	@apply text-(--ui-input-place-holder) [data-focused]:text-(--date-segment-focus-fg);
+}
+
+@utility ui-date-segment {
+	/* biome-ignore lint/complexity/noImportantStyles: doit primer sur les couleurs d'etat appliquees par @apply dans la meme regle */
+	color: var(--date-segment-focus-fg) !important;
+	@apply bg-(--date-segment-focus-bg) forced-colors:bg-[Highlight] forced-colors:text-[HighlightText];
+}
+
+/* switch  */
+@utility switch {
+	border-radius: var(--toggle-radius, 9999px);
+	--u-knob-width: var(--knob-width, var(--knob-size));
+	--u-knob-height: var(--knob-height, var(--knob-size));
+	--u-knob-bg-checked: var(--knob-bg-checked, var(--knob-bg));
+	--u-knob-radius: var(--knob-radius, 9999px);
+	@apply cursor-pointer bg-(--switch-bg) w-(--toggle-width) h-(--toggle-height) relative transition-colors disabled:opacity-60 disabled:cursor-not-allowed group-fx-selected:bg-(--switch-bg-selected);
+	transition-duration: var(--switch-duration, 200ms);
+	transition-timing-function: var(--ease-out);
+}
+
+/* Le bouton glisse en `translate` (compose sur le GPU) au lieu d'animer `left`,
+ * qui relance la mise en page a chaque image. La courbe de tiroir arrive sans
+ * rebond, donc le bouton ne tape jamais le bord de la piste. Mouvement reduit :
+ * il change de cote d'un coup, seule la couleur passe en fondu. */
+@utility switch-knob {
+	@apply absolute w-(--u-knob-width) h-(--u-knob-height) bg-(--knob-bg) rounded-(--u-knob-radius) left-(--knob-left) top-(--knob-top) group-fx-selected:translate-x-[calc(var(--knob-checked-left)-var(--knob-left))] group-fx-selected:bg-(--u-knob-bg-checked);
+	box-shadow: var(--knob-shadow, none);
+	transition-property: translate, background-color, box-shadow;
+	transition-duration: var(--switch-duration, 200ms);
+	transition-timing-function: var(--ease-drawer);
+
+	@media (prefers-reduced-motion: reduce) {
+		transition-property: background-color, box-shadow;
+	}
+}
+
+@utility switch-xs {
+	--toggle-width: 2.25rem;
+	--toggle-height: 1.25rem;
+	--knob-size: 1rem;
+}
+
+@utility switch-placement-xs {
+	--knob-left: 0.125rem;
+	--knob-top: 0.125rem;
+	--knob-checked-left: 1.125rem;
+}
+
+@utility switch-sm {
+	--toggle-width: 2.5rem;
+	--toggle-height: 1.5rem;
+	--knob-size: 1.25rem;
+}
+
+@utility switch-placement-sm {
+	--knob-left: 0.125rem;
+	--knob-top: 0.125rem;
+	--knob-checked-left: 1.125rem;
+}
+
+@utility switch-md {
+	--toggle-width: 3rem;
+	--toggle-height: 1.75rem;
+	--knob-size: 1.25rem;
+}
+
+@utility switch-placement-md {
+	--knob-left: 0.25rem;
+	--knob-top: 0.25rem;
+	--knob-checked-left: 1.5rem;
+}
+
+@utility switch-lg {
+	--toggle-width: 3.5rem;
+	--toggle-height: 2rem;
+	--knob-size: 1.5rem;
+}
+
+@utility switch-placement-lg {
+	--knob-left: 0.25rem;
+	--knob-top: 0.25rem;
+	--knob-checked-left: 1.5rem;
+}

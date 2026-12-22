@@ -1,0 +1,63 @@
+import { Card } from "#/components/jk/card";
+import type { ChartConfig } from "#/components/jk/chart";
+import { PieChart } from "#/components/jk/pie-chart";
+import { teamHours, totalHoursSaved } from "#/data/analytics";
+import { CardHeading } from "./card-heading";
+
+const config = Object.fromEntries(
+	teamHours.map((t) => [t.team, { label: t.team, color: t.color }]),
+) satisfies ChartConfig;
+
+const data = teamHours.map((t) => ({ name: t.team, hours: t.hours }));
+
+const share = (hours: number) => Math.round((hours / totalHoursSaved) * 100);
+
+export function TimeSavedCard() {
+	return (
+		<Card className="flex min-w-0 flex-col">
+			<CardHeading
+				title="Time saved by team"
+				description="Hours returned this period"
+			/>
+
+			<div className="relative mx-auto size-40">
+				<PieChart
+					data={data}
+					dataKey="hours"
+					nameKey="name"
+					config={config}
+					variant="donut"
+					containerHeight={160}
+					valueFormatter={(v) => `${v}h`}
+					pieProps={{ innerRadius: "72%", paddingAngle: 2, cornerRadius: 3 }}
+					className="size-full"
+				/>
+				<div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+					<span className="text-xl font-medium tracking-tight text-title-foreground tabular-nums">
+						{totalHoursSaved}h
+					</span>
+					<span className="text-sm text-muted-foreground">saved</span>
+				</div>
+			</div>
+
+			<ul className="mt-4 flex flex-col">
+				{teamHours.map((t) => (
+					<li key={t.team} className="flex items-center gap-2 py-1.5 text-sm">
+						<span
+							aria-hidden="true"
+							className="size-2.5 rounded-[3px]"
+							style={{ background: `var(--${t.color})` }}
+						/>
+						<span className="flex-1 text-muted-foreground">{t.team}</span>
+						<span className="w-12 text-right text-foreground tabular-nums">
+							{t.hours}h
+						</span>
+						<span className="w-10 text-right text-muted-foreground tabular-nums">
+							{share(t.hours)}%
+						</span>
+					</li>
+				))}
+			</ul>
+		</Card>
+	);
+}

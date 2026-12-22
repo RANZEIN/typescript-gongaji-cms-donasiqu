@@ -1,0 +1,389 @@
+/*
+ * Tokens et regles de base jk-board — ce que `shadcn add @jk-board/base` depose.
+ *
+ * Ce fichier ne contient volontairement NI `@import "tailwindcss"`, NI les
+ * `@reference`, NI le plugin iconify : ces lignes appartiennent au CSS principal
+ * de l'application hote, parce que leurs chemins et le jeu d'icones installe
+ * dependent du projet. Voir styles/host.template.css.
+ *
+ * L'import est en forme `@import "..."` et non `@import url(...)` : Tailwind v4
+ * n'inline que la premiere forme. Avec `url()`, la regle survit jusqu'a la sortie
+ * et se retrouve APRES d'autres regles, ce qui est du CSS invalide.
+ */
+@import "../default-colors.css";
+
+:root {
+	/*
+	 * Mouvement. Une seule famille de courbes pour tout le kit :
+	 * - `--ease-out` (forte) pour ce que l'utilisateur declenche : survol, pression,
+	 *   ouverture. Les courbes CSS natives sont trop molles pour une UI.
+	 * - `--ease-in-out` pour ce qui se deplace deja a l'ecran.
+	 * - `--ease-drawer` pour les panneaux lateraux et les sheets.
+	 * Jamais d'ease-in sur l'interface : il retarde le moment qu'on regarde.
+	 * Les sorties sont plus courtes que les entrees.
+	 */
+	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+	--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+	--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+	--duration-press: 160ms;
+	--duration-fast: 150ms;
+	--duration-popover-in: 150ms;
+	--duration-popover-out: 120ms;
+	--duration-modal-in: 240ms;
+	--duration-modal-out: 200ms;
+	--duration-sheet-in: 320ms;
+	--duration-sheet-out: 200ms;
+	--global-main-radius: 0.5rem;
+	--ui-input-focus-outline: var(--primary);
+	--ui-input-place-holder: var(--muted-foreground);
+	--ui-input-invalid-outline: var(--destructive);
+	--ring-bg: var(--ring);
+	--ring-offset-color: var(--background);
+	--focus-ring: #1b8ce84d;
+	/* Contour de focus clavier, commun a tous les controles (utilitaire
+	 * `focus-ring`). Mesure a 3:1 au moins contre le fond et les cartes, dans
+	 * chaque theme, en clair comme en sombre (WCAG 1.4.11). */
+	--focus-outline: var(--ring);
+	--ui-radius: 10px;
+	--card-radius: 12px;
+	--checkbox-radius: var(--radius-sm);
+	--checkbox-bg: var(--field-bg);
+	--checkbox-fg: transparent;
+	--checkbox-bg-checked: var(--primary);
+	--checkbox-fg-checked: var(--primary-foreground);
+	--checkbox-bg-invalid: var(--destructive);
+	--checkbox-fg-invalid: var(--destructive-foreground);
+	--dropdown-item-hover-and-select: var(--menu-item-hover);
+	--dropdown-item-hover-and-select-fg: var(--title-foreground);
+	--dropdown-item-selected-fg: var(--title-foreground);
+	--dropdown-item-destructive-fg: var(--destructive);
+	--dropdown-item-warning-fg: var(--warning);
+	--dropdown-item-destructive-hover-and-select: oklch(0.577 0.245 27.325 / 10%);
+	--dropdown-item-destructive-hover-and-select-fg: var(--destructive);
+	--dropdown-item-warning-hover-and-select: hsl(21 90% 48% / 10%);
+	--dropdown-item-warning-hover-and-select-fg: var(--warning);
+	--date-segment-focus-bg: var(--primary);
+	--date-segment-focus-fg: var(--primary-foreground);
+	--range-selected-bg: #1b8ce81a;
+	--range-selected-invalid-bg: oklch(0.577 0.245 27.325 / 10%);
+	--range-selected-bg-hover: #1b8ce829;
+	--range-selected-invalid-bg-hover: oklch(0.577 0.245 27.325 / 16%);
+	--range-selected-fg: var(--primary);
+	--range-selected-invalid-fg: var(--destructive);
+	--range-selected-bg-pressed: #1b8ce838;
+	--range-selected-invalid-bg-pressed: oklch(0.577 0.245 27.325 / 22%);
+	--pattern-fg: oklch(0.922 0 0 / 90%);
+
+	/* Surcouches neutres (design Twenty) : voile du texte sur le fond, donc
+	 * valables en clair comme en sombre. Fonds de survol, de pression, bordures. */
+	--overlay-lighter: oklch(0.145 0 0 / 2%);
+	--overlay-light: oklch(0.145 0 0 / 4%);
+	--overlay-medium: oklch(0.145 0 0 / 8%);
+	--overlay-strong: oklch(0.145 0 0 / 12%);
+	/* Texte secondaire des controles neutres : 4.5:1 minimum sur le fond et sur
+	 * les voiles de survol / de pression. */
+	--control-text: oklch(0.32 0 0);
+	--control-font-size: 0.875rem;
+	/* Texte des variantes grises (soft, subtle, outline). */
+	--gray-text: oklch(0.265 0 0);
+
+	/* Bouton secondaire (outline gris) : en relief, blanc en clair. Le contour
+	 * est la bordure de la variante ; l'ombre n'est qu'un appui tres court sous
+	 * le bouton (pas d'anneau : bordure + anneau donnaient un double contour). */
+	--control-raised: var(--background);
+	--control-raised-hover: oklch(0.965 0 0);
+	--control-raised-active: oklch(0.94 0 0);
+	--shadow-button: 0 1px 2px 0 color-mix(in oklab, black 5%, transparent);
+
+	/* Champs de saisie (input, select, textarea, groupes). Un champ est un
+	 * puits : un cran plus fonce que sa surface, la ou un bouton est en relief. */
+	--field-bg: var(--overlay-light);
+	--field-border: var(--overlay-medium);
+	--field-border-hover: var(--overlay-strong);
+	--field-radius: var(--radius-ui);
+	/* Taille du texte saisi. Sous 40rem elle passe a 16px : en dessous, Safari iOS
+	 * zoome toute la page a la mise au point du champ. */
+	--field-fs-base: var(--control-font-size);
+	--field-h-xs: 1.5rem;
+	--field-h-sm: 2rem;
+	--field-h-md: 2.5rem;
+	--field-h-lg: 2.75rem;
+	--field-h-xl: 3rem;
+
+	/* Cases a cocher, radios, interrupteurs. */
+	--check-border: oklch(0.145 0 0 / 22%);
+	--check-border-hover: oklch(0.145 0 0 / 38%);
+	--switch-bg: var(--overlay-strong);
+	--switch-bg-selected: var(--primary);
+	--knob-bg: white;
+	--knob-shadow: 0 1px 2px color-mix(in oklab, black 22%, transparent);
+	--switch-duration: 180ms;
+
+	/* Texte des variantes teintees (soft, subtle, outline) : la teinte de
+	 * l'intention est conservee, seule sa luminosite (oklch L) est bornee pour
+	 * rester a 4.5:1 sur le fond teinte. En clair : plafonnee ; en sombre :
+	 * relevee. */
+	--ui-text-l-min: 0;
+	--ui-text-l-max: 0.48;
+	/* Texte pose sur une couleur d'intention pleine, selon qu'elle est claire ou
+	 * sombre. */
+	--on-solid-light: #ffffff;
+	--on-solid-dark: #18181b;
+	/* Texte des variantes teintees (Badge, Alert : success, warning, info,
+	 * destructive) : la couleur de l'intention, luminosite bornee par
+	 * --ui-text-l-min / --ui-text-l-max, donc lisible sur son fond teinte. */
+	--success-text: oklch(from var(--success) clamp(var(--ui-text-l-min), l, var(--ui-text-l-max)) c h);
+	--warning-text: oklch(from var(--warning) clamp(var(--ui-text-l-min), l, var(--ui-text-l-max)) c h);
+	--info-text: oklch(from var(--info) clamp(var(--ui-text-l-min), l, var(--ui-text-l-max)) c h);
+	--destructive-text: oklch(from var(--destructive) clamp(var(--ui-text-l-min), l, var(--ui-text-l-max)) c h);
+	/* Niveaux des variantes : part de la couleur d'intention dans le fond/bord. */
+
+	/* Survol des lignes de liste (menu, palette de commandes, listbox). */
+	--item-hover: oklch(0.145 0 0 / 5.5%);
+
+	/* Surface et lignes communes a dropdown, menu, select, combo-box, list-box
+	 * et palette de commandes. La palette ne fait que surcharger ces valeurs
+	 * (voir `command-surface`). */
+	--menu-bg: var(--popover);
+	--menu-border: var(--popover-border);
+	--menu-shadow: var(--popover-shadow);
+	--menu-radius: calc(var(--radius-ui) + 4px);
+	--menu-padding: 0.25rem;
+	--menu-item-radius: calc(var(--menu-radius) - var(--menu-padding));
+	--menu-item-h: 2rem;
+	--menu-item-px: 0.75rem;
+	--menu-item-fs: var(--control-font-size);
+	--menu-item-hover: var(--item-hover);
+	--menu-item-selected: var(--overlay-light);
+	--menu-label-fs: 0.75rem;
+	--menu-label-px: 0.625rem;
+	--menu-separator: var(--overlay-medium);
+
+	/* Niveaux des boutons : part de la couleur dans le fond soft, assombrissement
+	 * du survol / de la pression des boutons pleins. */
+
+	/* Onglets. */
+	--tab-hover-bg: var(--item-hover);
+	--tab-selected-bg: var(--overlay-light);
+
+	/* Fonds de section (en-tete / pied de dialog), texte de legende, voile des modals. */
+	--section-bg: var(--overlay-lighter);
+	--caption-fg: var(--muted-foreground);
+	--backdrop: color-mix(in oklab, black 40%, transparent);
+	--backdrop-blur: 0px;
+
+	/* Palette de commandes. */
+	--command-radius: 18px;
+	--command-backdrop: color-mix(in oklab, black 20%, transparent);
+	--command-backdrop-blur: 2px;
+	--command-search-px: 1rem;
+	--command-search-fs: 0.9375rem;
+	--command-icon-size: 1.125rem;
+	--command-padding: 0.5rem;
+	--command-item-h: 2.25rem;
+	--command-item-px: 0.625rem;
+	--command-item-fs: 0.84375rem;
+	--command-key-size: 1.25rem;
+	--command-key-fs: 0.65625rem;
+	--command-key-radius: var(--radius-md);
+	--command-key-bg: var(--overlay-lighter);
+	--command-key-ring: var(--overlay-medium);
+	--command-divider: var(--overlay-light);
+
+	/* Cartes. */
+	--card-ring: var(--border-card);
+	--card-shadow:
+		0 1px 2px -1px color-mix(in oklab, black 6%, transparent),
+		0 2px 5px 0 color-mix(in oklab, black 3%, transparent);
+
+	/* Surfaces flottantes : popover, menu, select, tooltip. */
+	--popover-border: var(--overlay-medium);
+	--popover-shadow:
+		0 0 0 1px var(--overlay-lighter),
+		0 1px 2px color-mix(in oklab, black 6%, transparent),
+		0 8px 24px -6px color-mix(in oklab, black 14%, transparent);
+	/* Ici, et non dans utils.css : utils.css est charge en `@reference`, qui
+	 * n'emet que les utilitaires ; un bloc :root y serait ignore. */
+	--popover-radius: var(--radius-ui);
+	--popover-padding: 0.25rem;
+	--dropdown-radius: var(--radius-ui);
+}
+
+@media (width < 40rem) {
+	:root {
+		--field-fs-base: 1rem;
+	}
+}
+
+/* Au doigt (telephone, tablette) : 44px de cible pour les boutons et champs md,
+ * et 16px dans les champs, sinon iOS zoome a la mise au point, meme sur iPad. */
+@media (pointer: coarse) {
+	:root {
+		--field-h-md: 2.75rem;
+		--field-fs-base: 1rem;
+	}
+}
+
+.dark {
+	--focus-ring: #3b9ef04d;
+	/* Relief en sombre : un cran plus clair que le fond et une ombre noire
+	 * serree. Jamais de lueur ni de bord eclaire. */
+	--control-raised: oklch(0.205 0 0);
+	/* Redeclares ici : une variable composee se resout la ou elle est declaree,
+	 * donc un `.dark` pose sur un sous-arbre garderait sinon les valeurs claires. */
+	--control-raised-hover: oklch(0.24 0 0);
+	--control-raised-active: oklch(0.265 0 0);
+	--shadow-button: 0 1px 2px 0 color-mix(in oklab, black 30%, transparent);
+
+	--pattern-fg: oklch(0.371 0 0 / 60%);
+
+	/* Sur fond sombre, un voile clair a besoin de plus d'opacite pour se voir. */
+	--overlay-lighter: oklch(0.985 0 0 / 4%);
+	--overlay-light: oklch(0.985 0 0 / 8%);
+	--overlay-medium: oklch(0.985 0 0 / 14%);
+	--overlay-strong: oklch(0.985 0 0 / 20%);
+	--check-border: oklch(0.985 0 0 / 34%);
+	--check-border-hover: oklch(0.985 0 0 / 52%);
+	--control-text: oklch(0.9 0 0);
+	--gray-text: oklch(0.935 0 0);
+	--ui-text-l-min: 0.78;
+	--ui-text-l-max: 1;
+	--item-hover: oklch(0.985 0 0 / 8%);
+	--backdrop: color-mix(in oklab, black 60%, transparent);
+	--command-backdrop: color-mix(in oklab, black 50%, transparent);
+	--section-bg: var(--overlay-light);
+	--popover-border: oklch(0.985 0 0 / 12%);
+	--card-ring: var(--border-card);
+	--card-shadow: 0 2px 8px 0 color-mix(in oklab, black 28%, transparent);
+}
+
+@theme inline {
+	--font-sans:
+		"Geist Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+		"Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+	--font-mono:
+		"Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, Monaco,
+		Consolas, "Liberation Mono", "Courier New", monospace;
+
+	--radius-global: var(--global-main-radius);
+	--radius-ui: var(--ui-radius);
+	--radius-card: var(--card-radius);
+	--radius-checkbox: var(--checkbox-radius);
+	--radius-dropdown-item: var(--popover-inner-radius, 0px);
+
+	--color-dark: var(--background);
+	--color-pattern-fg: var(--pattern-fg);
+
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-destructive-foreground: var(--destructive-foreground);
+	--color-info: var(--info);
+	--color-warning: var(--warning);
+	--color-success: var(--success);
+	--color-danger: var(--destructive);
+	--color-success-text: var(--success-text);
+	--color-warning-text: var(--warning-text);
+	--color-info-text: var(--info-text);
+	--color-destructive-text: var(--destructive-text);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--color-title-foreground: var(--title-foreground);
+	--color-subtitle-foreground: var(--subtitle-foreground);
+	--color-subtle: var(--subtle);
+	--color-surface-background: var(--surface-background);
+	--color-overlay: var(--overlay);
+	--color-border-strong: var(--border-strong);
+	--color-border-card: var(--border-card);
+
+	--color-chart-1: var(--chart-1);
+	--color-chart-2: var(--chart-2);
+	--color-chart-3: var(--chart-3);
+	--color-chart-4: var(--chart-4);
+	--color-chart-5: var(--chart-5);
+
+	--color-gray-50: var(--gray-50);
+	--color-gray-100: var(--gray-100);
+	--color-gray-200: var(--gray-200);
+	--color-gray-300: var(--gray-300);
+	--color-gray-400: var(--gray-400);
+	--color-gray-500: var(--gray-500);
+	--color-gray-600: var(--gray-600);
+	--color-gray-700: var(--gray-700);
+	--color-gray-800: var(--gray-800);
+	--color-gray-900: var(--gray-900);
+	--color-gray-950: var(--gray-950);
+
+	--radius: 0.5rem;
+	--radius-sm: 0.25rem;
+	--radius-md: 0.375rem;
+	--radius-lg: 0.5rem;
+	--radius-xl: 0.75rem;
+}
+
+/* --- Regles globales ---
+ * Ici et non dans base.css ou ui.css : ces fichiers sont charges en
+ * `@reference`, qui n'emet que les utilitaires et les variantes. Une regle
+ * ordinaire (:root, @media, @keyframes) n'y serait jamais appliquee. */
+
+/*
+ * Mouvement reduit (WCAG 2.3.3, et 2.2.2 pour ce qui boucle) : les entrees et
+ * sorties de tw-animate deviennent de simples fondus, sans glissement, zoom,
+ * rotation ni flou. Les indicateurs de chargement restent.
+ */
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		scroll-behavior: auto;
+	}
+
+	*,
+	::before,
+	::after {
+		--tw-enter-translate-x: 0 !important;
+		--tw-enter-translate-y: 0 !important;
+		--tw-enter-scale: 1 !important;
+		--tw-enter-rotate: 0 !important;
+		--tw-enter-blur: 0 !important;
+		--tw-exit-translate-x: 0 !important;
+		--tw-exit-translate-y: 0 !important;
+		--tw-exit-scale: 1 !important;
+		--tw-exit-rotate: 0 !important;
+		--tw-exit-blur: 0 !important;
+	}
+}
+
+/* Sheet : le fond assombri suit le glissement du panneau (swipeAnimation de
+ * React Aria), a l'ouverture, a la fermeture et pendant le geste. */
+@keyframes jk-sheet-backdrop {
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: 1;
+	}
+}
+
+/* ProgressBar indeterminee : le segment va et vient sur la piste. */
+@keyframes jk-progress-slide {
+	0% {
+		inset-inline-start: -40%;
+	}
+
+	100% {
+		inset-inline-start: 100%;
+	}
+}

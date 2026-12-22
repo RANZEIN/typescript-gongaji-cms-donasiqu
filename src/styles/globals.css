@@ -1,0 +1,40 @@
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@import "./jk-board/tokens.css";
+
+@reference "./jk-board/base.css";
+@reference "./jk-board/form.css";
+@reference "./jk-board/ui.css";
+@reference "./jk-board/utils.css";
+
+@plugin "@iconify/tailwind4" {
+  prefixes: ph;
+  scale: 1.0;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+}
+
+
+
+
+
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+}
