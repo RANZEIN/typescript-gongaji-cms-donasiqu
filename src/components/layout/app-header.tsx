@@ -30,6 +30,7 @@ const themes: { id: ThemeMode; label: string; icon: string }[] = [
 const ROUTE_TITLES: Record<string, string> = {
 	"/": "Overview",
 	"/campaigns": "Campaign",
+	"/verifications": "Verifikasi KYC / KYB",
 };
 
 function Breadcrumb() {

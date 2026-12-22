@@ -31,7 +31,7 @@ export const navGroups: NavGroup[] = [
 			{
 				label: "Verifikasi KYC / KYB",
 				icon: "ph--identification-card",
-				href: "#",
+				href: "/verifications",
 				badge: "6",
 			},
 			{ label: "Donasi & Transaksi", icon: "ph--hand-coins", href: "#" },
