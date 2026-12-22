@@ -14,6 +14,7 @@ import {
 } from "#/components/jk/menu";
 import { SidebarToggler } from "#/components/jk/sidebar";
 import { useAuth } from "#/hooks/use-auth";
+import { type FontSizeMode, useFontSize } from "#/hooks/use-font-size";
 import { type ThemeMode, useTheme } from "#/hooks/use-theme";
 
 const AVATAR_URL = "/avatar.webp";
@@ -22,6 +23,12 @@ const themes: { id: ThemeMode; label: string; icon: string }[] = [
 	{ id: "light", label: "Light", icon: "ph--sun" },
 	{ id: "dark", label: "Dark", icon: "ph--moon" },
 	{ id: "system", label: "System", icon: "ph--desktop" },
+];
+
+const fontSizes: { id: FontSizeMode; label: string; icon: string }[] = [
+	{ id: "sm", label: "Small (14px)", icon: "ph--text-aa" },
+	{ id: "md", label: "Default (16px)", icon: "ph--text-t" },
+	{ id: "lg", label: "Large (18px)", icon: "ph--text-t-bold" },
 ];
 
 const ROUTE_TITLES: Record<string, string> = {
@@ -70,6 +77,7 @@ function Breadcrumb() {
 /** Avatar du header : profil, reglages, apparence (clair / sombre / systeme), deconnexion. */
 function UserMenu() {
 	const { mode, setMode } = useTheme();
+	const { fontSize, setFontSize } = useFontSize();
 	const { user, logout } = useAuth();
 	return (
 		<Menu>
@@ -116,6 +124,26 @@ function UserMenu() {
 								<span className={`iconify ${theme.icon}`} />
 							</MenuIcon>
 							<MenuLabel>{theme.label}</MenuLabel>
+						</MenuItem>
+					))}
+				</MenuSection>
+				<MenuSeparator />
+				<MenuSection
+					label="Font Size"
+					selectionMode="single"
+					disallowEmptySelection
+					selectedKeys={new Set([fontSize])}
+					onSelectionChange={(keys) => {
+						const [next] = keys === "all" ? [] : [...keys];
+						if (next) setFontSize(next as FontSizeMode);
+					}}
+				>
+					{fontSizes.map((item) => (
+						<MenuItem key={item.id} id={item.id} textValue={item.label}>
+							<MenuIcon aria-hidden="true">
+								<span className={`iconify ${item.icon}`} />
+							</MenuIcon>
+							<MenuLabel>{item.label}</MenuLabel>
 						</MenuItem>
 					))}
 				</MenuSection>

@@ -9,8 +9,8 @@ import { AppHeader } from "#/components/layout/app-header";
 import { AppSidebar } from "#/components/layout/app-sidebar";
 import { AuthProvider, useAuth } from "#/hooks/use-auth";
 
-// Theme enregistre, sinon celui du systeme.
-const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem('theme');var t=(s==='light'||s==='dark')?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var r=document.documentElement;r.classList.add(t);r.style.colorScheme=t;}catch(e){}})();`;
+// Theme & font size tersimpan, fallback ke sistem / default.
+const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem('theme');var t=(s==='light'||s==='dark')?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var r=document.documentElement;r.classList.add(t);r.style.colorScheme=t;var f=localStorage.getItem('fontSize');if(f==='sm')r.style.fontSize='14px';else if(f==='lg')r.style.fontSize='18px';}catch(e){}})();`;
 
 export const Route = createRootRoute({
 	head: () => ({
