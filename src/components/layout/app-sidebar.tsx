@@ -1,15 +1,20 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { SidebarBase, SidebarOverlayElement } from "#/components/jk/sidebar";
 import { type NavItem, navGroups } from "#/data/analytics";
+import { type UserRole, useAuth } from "#/hooks/use-auth";
 import { BrandLogo } from "./brand-logo";
 
 function SidebarNavItem({
 	item,
 	pathname,
+	role,
 }: {
 	item: NavItem;
 	pathname: string;
+	role: UserRole;
 }) {
+	const displayLabel =
+		role === "mitra" && item.mitraLabel ? item.mitraLabel : item.label;
 	const itemClass =
 		"flex h-8 w-full items-center gap-2 rounded-lg border border-transparent px-2.5 text-sm text-muted-foreground transition-colors hover:bg-(--overlay-light) hover:text-foreground aria-[current=page]:border-border aria-[current=page]:bg-card aria-[current=page]:text-foreground aria-[current=page]:shadow-xs";
 
@@ -19,7 +24,7 @@ function SidebarNavItem({
 				aria-hidden="true"
 				className={`iconify size-3.5 shrink-0 ${item.icon} in-aria-[current=page]:text-primary`}
 			/>
-			<span className="flex-1 truncate text-left">{item.label}</span>
+			<span className="flex-1 truncate text-left">{displayLabel}</span>
 			{item.badge && (
 				<span className="shrink-0 rounded-md bg-card px-1.5 text-xs tabular-nums text-foreground shadow-xs ring-1 ring-border">
 					{item.badge}
@@ -60,6 +65,11 @@ function SidebarNavItem({
 
 export function AppSidebar() {
 	const pathname = useRouterState({ select: (s) => s.location.pathname });
+	const { user } = useAuth();
+	const role: UserRole = user?.role ?? "admin";
+	const visibleGroups = navGroups.filter(
+		(g) => !g.roles || g.roles.includes(role),
+	);
 
 	return (
 		<>
@@ -74,7 +84,7 @@ export function AppSidebar() {
 					aria-label="Main"
 					className="flex flex-1 flex-col gap-4 overflow-y-auto px-4 pb-6"
 				>
-					{navGroups.map((group, index) => (
+					{visibleGroups.map((group, index) => (
 						<section
 							key={group.title}
 							aria-labelledby={`nav-${group.title}`}
@@ -87,13 +97,16 @@ export function AppSidebar() {
 								{group.title}
 							</h2>
 							<ul className="flex flex-col gap-0.5">
-								{group.items.map((item) => (
-									<SidebarNavItem
-										key={item.label}
-										item={item}
-										pathname={pathname}
-									/>
-								))}
+								{group.items
+									.filter((item) => !item.roles || item.roles.includes(role))
+									.map((item) => (
+										<SidebarNavItem
+											key={item.label}
+											item={item}
+											pathname={pathname}
+											role={role}
+										/>
+									))}
 							</ul>
 						</section>
 					))}

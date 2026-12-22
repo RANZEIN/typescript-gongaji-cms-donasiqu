@@ -26,6 +26,7 @@ import {
 	initialVerifications,
 	verificationKpis,
 } from "#/data/verifications";
+import { useAuth } from "#/hooks/use-auth";
 
 export const Route = createFileRoute("/verifications")({
 	component: VerificationsPage,
@@ -57,6 +58,8 @@ const DOC_BADGE: Record<
 };
 
 function VerificationsPage() {
+	const { user } = useAuth();
+	const isAdmin = user?.role !== "mitra";
 	const [items, setItems] = useState<VerificationItem[]>(initialVerifications);
 	const [search, setSearch] = useState("");
 	const [statusFilter, setStatusFilter] = useState("all");
@@ -66,7 +69,10 @@ function VerificationsPage() {
 
 	const filtered = useMemo(() => {
 		const q = search.trim().toLowerCase();
-		return items.filter((item) => {
+		const scoped = isAdmin
+			? items
+			: items.filter((item) => item.id === "KYC-2045");
+		return scoped.filter((item) => {
 			if (statusFilter !== "all" && item.status !== statusFilter) return false;
 			if (typeFilter !== "all" && item.type !== typeFilter) return false;
 			if (
@@ -79,7 +85,7 @@ function VerificationsPage() {
 			}
 			return true;
 		});
-	}, [items, search, statusFilter, typeFilter]);
+	}, [items, search, statusFilter, typeFilter, isAdmin]);
 
 	function openDetail(item: VerificationItem) {
 		setSelected(item);
@@ -119,11 +125,14 @@ function VerificationsPage() {
 			<div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
 				<div className="flex flex-col gap-1">
 					<h1 className="text-base font-medium tracking-tight text-title-foreground">
-						Verifikasi Campaigner (KYC / KYB)
+						{isAdmin
+							? "Verifikasi Campaigner (KYC / KYB)"
+							: "Profil & Verifikasi Mitra"}
 					</h1>
 					<p className="text-sm text-muted-foreground">
-						Pemeriksaan legalitas, identitas penanggung jawab, dan rekening
-						pencairan mitra sebelum pengajuan campaign.
+						{isAdmin
+							? "Pemeriksaan legalitas, identitas penanggung jawab, dan rekening pencairan mitra sebelum pengajuan campaign."
+							: "Status verifikasi KYC/KYB lembaga Anda beserta kelengkapan dokumen dan rekening pencairan terdaftar."}
 					</p>
 				</div>
 
@@ -305,68 +314,70 @@ function VerificationsPage() {
 														size="xs"
 														onPress={() => openDetail(item)}
 													>
-														Periksa
+														{isAdmin ? "Periksa" : "Lihat Status"}
 													</Button>
-													<Menu>
-														<Button
-															variant="ghost"
-															size="icon-xs"
-															aria-label={`Aksi ${item.legalName}`}
-														>
-															<span
-																aria-hidden="true"
-																className="iconify ph--dots-three-vertical-bold size-4"
-															/>
-														</Button>
-														<MenuContent
-															popover={{ placement: "bottom end" }}
-															className="min-w-48"
-														>
-															<MenuItem
-																textValue="Mulai Review"
-																onAction={() =>
-																	updateStatus(item.id, "under_review")
-																}
+													{isAdmin && (
+														<Menu>
+															<Button
+																variant="ghost"
+																size="icon-xs"
+																aria-label={`Aksi ${item.legalName}`}
 															>
-																<MenuLabel>Tandai Under Review</MenuLabel>
-															</MenuItem>
-															<MenuItem
-																textValue="Approve"
-																onAction={() =>
-																	updateStatus(item.id, "approved")
-																}
+																<span
+																	aria-hidden="true"
+																	className="iconify ph--dots-three-vertical-bold size-4"
+																/>
+															</Button>
+															<MenuContent
+																popover={{ placement: "bottom end" }}
+																className="min-w-48"
 															>
-																<MenuLabel>Approve KYC / KYB</MenuLabel>
-															</MenuItem>
-															<MenuItem
-																textValue="Minta Revisi"
-																onAction={() =>
-																	updateStatus(item.id, "revision_required")
-																}
-															>
-																<MenuLabel>Minta Revisi Data</MenuLabel>
-															</MenuItem>
-															<MenuSeparator />
-															<MenuItem
-																variant="destructive"
-																textValue="Tolak"
-																onAction={() =>
-																	updateStatus(item.id, "rejected")
-																}
-															>
-																<MenuLabel>Tolak Pengajuan</MenuLabel>
-															</MenuItem>
-															<MenuItem
-																variant="destructive"
-																textValue="Suspend"
-																onAction={() =>
-																	updateStatus(item.id, "suspended")
-																}
-															>
-																<MenuLabel>Suspend Mitra</MenuLabel>
-															</MenuItem>
-														</MenuContent>
-													</Menu>
+																<MenuItem
+																	textValue="Mulai Review"
+																	onAction={() =>
+																		updateStatus(item.id, "under_review")
+																	}
+																>
+																	<MenuLabel>Tandai Under Review</MenuLabel>
+																</MenuItem>
+																<MenuItem
+																	textValue="Approve"
+																	onAction={() =>
+																		updateStatus(item.id, "approved")
+																	}
+																>
+																	<MenuLabel>Approve KYC / KYB</MenuLabel>
+																</MenuItem>
+																<MenuItem
+																	textValue="Minta Revisi"
+																	onAction={() =>
+																		updateStatus(item.id, "revision_required")
+																	}
+																>
+																	<MenuLabel>Minta Revisi Data</MenuLabel>
+																</MenuItem>
+																<MenuSeparator />
+																<MenuItem
+																	variant="destructive"
+																	textValue="Tolak"
+																	onAction={() =>
+																		updateStatus(item.id, "rejected")
+																	}
+																>
+																	<MenuLabel>Tolak Pengajuan</MenuLabel>
+																</MenuItem>
+																<MenuItem
+																	variant="destructive"
+																	textValue="Suspend"
+																	onAction={() =>
+																		updateStatus(item.id, "suspended")
+																	}
+																>
+																	<MenuLabel>Suspend Mitra</MenuLabel>
+																</MenuItem>
+															</MenuContent>
+														</Menu>
+													)}
 												</div>
 											</td>
 										</tr>
@@ -465,55 +476,59 @@ function VerificationsPage() {
 						</div>
 
 						{/* Catatan Internal / Revisi */}
-						<div className="flex flex-col gap-1.5">
-							<label
-								htmlFor="verification-note"
-								className="text-xs font-medium text-muted-foreground"
-							>
-								Catatan Verifier / Alasan Revisi
-							</label>
-							<textarea
-								id="verification-note"
-								rows={2}
-								value={noteDraft}
-								onChange={(e) => setNoteDraft(e.target.value)}
-								placeholder="Tambahkan catatan pemeriksaan atau instruksi revisi untuk mitra…"
-								className="w-full rounded-lg border border-(--field-border) bg-(--field-bg) px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none"
-							/>
-						</div>
+						{isAdmin && (
+							<div className="flex flex-col gap-1.5">
+								<label
+									htmlFor="verification-note"
+									className="text-xs font-medium text-muted-foreground"
+								>
+									Catatan Verifier / Alasan Revisi
+								</label>
+								<textarea
+									id="verification-note"
+									rows={2}
+									value={noteDraft}
+									onChange={(e) => setNoteDraft(e.target.value)}
+									placeholder="Tambahkan catatan pemeriksaan atau instruksi revisi untuk mitra…"
+									className="w-full rounded-lg border border-(--field-border) bg-(--field-bg) px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none"
+								/>
+							</div>
+						)}
 
 						<div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
 							<span className="text-xs text-muted-foreground">
 								Dikirim: {selected.submittedAt}
 							</span>
-							<div className="flex flex-wrap items-center gap-2">
-								<Button
-									variant="destructive"
-									size="sm"
-									onPress={() =>
-										updateStatus(selected.id, "rejected", noteDraft)
-									}
-								>
-									Tolak
-								</Button>
-								<Button
-									variant="outline"
-									size="sm"
-									onPress={() =>
-										updateStatus(selected.id, "revision_required", noteDraft)
-									}
-								>
-									Minta Revisi
-								</Button>
-								<Button
-									size="sm"
-									onPress={() =>
-										updateStatus(selected.id, "approved", noteDraft)
-									}
-								>
-									Approve KYC/KYB
-								</Button>
-							</div>
+							{isAdmin && (
+								<div className="flex flex-wrap items-center gap-2">
+									<Button
+										variant="destructive"
+										size="sm"
+										onPress={() =>
+											updateStatus(selected.id, "rejected", noteDraft)
+										}
+									>
+										Tolak
+									</Button>
+									<Button
+										variant="outline"
+										size="sm"
+										onPress={() =>
+											updateStatus(selected.id, "revision_required", noteDraft)
+										}
+									>
+										Minta Revisi
+									</Button>
+									<Button
+										size="sm"
+										onPress={() =>
+											updateStatus(selected.id, "approved", noteDraft)
+										}
+									>
+										Approve KYC/KYB
+									</Button>
+								</div>
+							)}
 						</div>
 					</Card>
 				</div>
@@ -521,4 +536,3 @@ function VerificationsPage() {
 		</div>
 	);
 }
-

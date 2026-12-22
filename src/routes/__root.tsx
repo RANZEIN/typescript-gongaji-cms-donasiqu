@@ -3,9 +3,11 @@ import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
 import "../styles/globals.css";
+import { LoginScreen } from "#/components/auth/login-screen";
 import { SidebarProvider } from "#/components/jk/sidebar";
 import { AppHeader } from "#/components/layout/app-header";
 import { AppSidebar } from "#/components/layout/app-sidebar";
+import { AuthProvider, useAuth } from "#/hooks/use-auth";
 
 // Theme enregistre, sinon celui du systeme.
 const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem('theme');var t=(s==='light'||s==='dark')?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var r=document.documentElement;r.classList.add(t);r.style.colorScheme=t;}catch(e){}})();`;
@@ -24,6 +26,28 @@ export const Route = createRootRoute({
 	shellComponent: RootDocument,
 });
 
+function AuthenticatedShell({ children }: { children: ReactNode }) {
+	const { user, ready } = useAuth();
+
+	if (!ready) {
+		return null;
+	}
+
+	if (!user) {
+		return <LoginScreen />;
+	}
+
+	return (
+		<SidebarProvider>
+			<AppSidebar />
+			<div className="flex min-h-dvh flex-col md:pl-64">
+				<AppHeader />
+				<main className="flex-1 p-4 sm:p-5">{children}</main>
+			</div>
+		</SidebarProvider>
+	);
+}
+
 function RootDocument({ children }: { children: ReactNode }) {
 	return (
 		<html lang="en" suppressHydrationWarning>
@@ -32,13 +56,9 @@ function RootDocument({ children }: { children: ReactNode }) {
 				<HeadContent />
 			</head>
 			<body className="min-h-dvh bg-background font-sans text-foreground antialiased">
-				<SidebarProvider>
-					<AppSidebar />
-					<div className="flex min-h-dvh flex-col md:pl-64">
-						<AppHeader />
-						<main className="flex-1 p-4 sm:p-5">{children}</main>
-					</div>
-				</SidebarProvider>
+				<AuthProvider>
+					<AuthenticatedShell>{children}</AuthenticatedShell>
+				</AuthProvider>
 				<Scripts />
 			</body>
 		</html>

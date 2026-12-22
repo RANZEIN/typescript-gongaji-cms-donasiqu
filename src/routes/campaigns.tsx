@@ -28,6 +28,7 @@ import {
 	currencyFormat,
 	initialCampaigns,
 } from "#/data/campaigns";
+import { useAuth } from "#/hooks/use-auth";
 
 export const Route = createFileRoute("/campaigns")({
 	component: CampaignsPage,
@@ -59,6 +60,8 @@ function meterVariant(percent: number) {
 }
 
 function CampaignsPage() {
+	const { user } = useAuth();
+	const isAdmin = user?.role !== "mitra";
 	const [campaigns, setCampaigns] = useState<CampaignItem[]>(initialCampaigns);
 	const [search, setSearch] = useState("");
 	const [statusFilter, setStatusFilter] = useState<string>("all");
@@ -101,11 +104,12 @@ function CampaignsPage() {
 			<div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
 				<div className="flex flex-col gap-1">
 					<h1 className="text-base font-medium tracking-tight text-title-foreground">
-						Manajemen Campaign
+						{isAdmin ? "Manajemen Campaign" : "Campaign Saya"}
 					</h1>
 					<p className="text-sm text-muted-foreground">
-						Kurasi, moderasi, dan pemantauan lifecycle campaign penggalangan
-						dana DonasiQu.
+						{isAdmin
+							? "Kurasi, moderasi, dan pemantauan lifecycle campaign penggalangan dana DonasiQu."
+							: "Kelola draft, pantau status review, progres dana, dan ajukan campaign baru."}
 					</p>
 				</div>
 
@@ -293,59 +297,65 @@ function CampaignsPage() {
 													>
 														Detail
 													</Button>
-													<Menu>
-														<Button
-															variant="ghost"
-															size="icon-xs"
-															aria-label={`Moderasi ${item.title}`}
-														>
-															<span
-																aria-hidden="true"
-																className="iconify ph--dots-three-vertical-bold size-4"
-															/>
-														</Button>
-														<MenuContent
-															popover={{ placement: "bottom end" }}
-															className="min-w-48"
-														>
-															<MenuItem
-																textValue="Approve & Publish"
-																onAction={() => updateStatus(item.id, "live")}
+													{isAdmin && (
+														<Menu>
+															<Button
+																variant="ghost"
+																size="icon-xs"
+																aria-label={`Moderasi ${item.title}`}
 															>
-																<MenuLabel>Approve &amp; Publish</MenuLabel>
-															</MenuItem>
-															<MenuItem
-																textValue="Jadwalkan"
-																onAction={() =>
-																	updateStatus(item.id, "scheduled")
-																}
+																<span
+																	aria-hidden="true"
+																	className="iconify ph--dots-three-vertical-bold size-4"
+																/>
+															</Button>
+															<MenuContent
+																popover={{ placement: "bottom end" }}
+																className="min-w-48"
 															>
-																<MenuLabel>Jadwalkan Tayang</MenuLabel>
-															</MenuItem>
-															<MenuItem
-																textValue="Minta Revisi"
-																onAction={() =>
-																	updateStatus(item.id, "revision_required")
-																}
-															>
-																<MenuLabel>Minta Revisi</MenuLabel>
-															</MenuItem>
-															<MenuSeparator />
-															<MenuItem
-																textValue="Jeda Campaign"
-																onAction={() => updateStatus(item.id, "paused")}
-															>
-																<MenuLabel>Jeda (Pause)</MenuLabel>
-															</MenuItem>
-															<MenuItem
-																variant="destructive"
-																textValue="Tutup Campaign"
-																onAction={() => updateStatus(item.id, "closed")}
-															>
-																<MenuLabel>Tutup Campaign</MenuLabel>
-															</MenuItem>
-														</MenuContent>
-													</Menu>
+																<MenuItem
+																	textValue="Approve & Publish"
+																	onAction={() => updateStatus(item.id, "live")}
+																>
+																	<MenuLabel>Approve &amp; Publish</MenuLabel>
+																</MenuItem>
+																<MenuItem
+																	textValue="Jadwalkan"
+																	onAction={() =>
+																		updateStatus(item.id, "scheduled")
+																	}
+																>
+																	<MenuLabel>Jadwalkan Tayang</MenuLabel>
+																</MenuItem>
+																<MenuItem
+																	textValue="Minta Revisi"
+																	onAction={() =>
+																		updateStatus(item.id, "revision_required")
+																	}
+																>
+																	<MenuLabel>Minta Revisi</MenuLabel>
+																</MenuItem>
+																<MenuSeparator />
+																<MenuItem
+																	textValue="Jeda Campaign"
+																	onAction={() =>
+																		updateStatus(item.id, "paused")
+																	}
+																>
+																	<MenuLabel>Jeda (Pause)</MenuLabel>
+																</MenuItem>
+																<MenuItem
+																	variant="destructive"
+																	textValue="Tutup Campaign"
+																	onAction={() =>
+																		updateStatus(item.id, "closed")
+																	}
+																>
+																	<MenuLabel>Tutup Campaign</MenuLabel>
+																</MenuItem>
+															</MenuContent>
+														</Menu>
+													)}
 												</div>
 											</td>
 										</tr>
@@ -430,21 +440,25 @@ function CampaignsPage() {
 							<span className="text-xs text-muted-foreground">
 								Diajukan: {selected.submittedAt} · Sisa {selected.daysLeft} hari
 							</span>
-							<div className="flex flex-wrap items-center gap-2">
-								<Button
-									variant="outline"
-									size="sm"
-									onPress={() => updateStatus(selected.id, "revision_required")}
-								>
-									Minta Revisi
-								</Button>
-								<Button
-									size="sm"
-									onPress={() => updateStatus(selected.id, "live")}
-								>
-									Approve &amp; Publish
-								</Button>
-							</div>
+							{isAdmin && (
+								<div className="flex flex-wrap items-center gap-2">
+									<Button
+										variant="outline"
+										size="sm"
+										onPress={() =>
+											updateStatus(selected.id, "revision_required")
+										}
+									>
+										Minta Revisi
+									</Button>
+									<Button
+										size="sm"
+										onPress={() => updateStatus(selected.id, "live")}
+									>
+										Approve &amp; Publish
+									</Button>
+								</div>
+							)}
 						</div>
 					</Card>
 				</div>

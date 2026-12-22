@@ -13,13 +13,10 @@ import {
 	MenuSeparator,
 } from "#/components/jk/menu";
 import { SidebarToggler } from "#/components/jk/sidebar";
+import { useAuth } from "#/hooks/use-auth";
 import { type ThemeMode, useTheme } from "#/hooks/use-theme";
 
-const user = {
-	name: "Gongaji Admin",
-	email: "admin@gongaji.id",
-	avatar: "/avatar.webp",
-};
+const AVATAR_URL = "/avatar.webp";
 
 const themes: { id: ThemeMode; label: string; icon: string }[] = [
 	{ id: "light", label: "Light", icon: "ph--sun" },
@@ -35,6 +32,7 @@ const ROUTE_TITLES: Record<string, string> = {
 
 function Breadcrumb() {
 	const pathname = useRouterState({ select: (s) => s.location.pathname });
+	const { user } = useAuth();
 	const pageLabel = ROUTE_TITLES[pathname] ?? "Overview";
 
 	return (
@@ -49,7 +47,7 @@ function Breadcrumb() {
 						to="/"
 						className="transition-colors duration-150 hover:text-foreground"
 					>
-						Super Admin
+						{user?.roleLabel ?? "Super Admin"}
 					</Link>
 					<span
 						aria-hidden="true"
@@ -72,6 +70,7 @@ function Breadcrumb() {
 /** Avatar du header : profil, reglages, apparence (clair / sombre / systeme), deconnexion. */
 function UserMenu() {
 	const { mode, setMode } = useTheme();
+	const { user, logout } = useAuth();
 	return (
 		<Menu>
 			<Button
@@ -79,13 +78,13 @@ function UserMenu() {
 				aria-label="Open user menu"
 				className="size-8 overflow-hidden rounded-[10px] p-0 shadow-none"
 			>
-				<Avatar src={user.avatar} alt="" radius="none" className="size-full" />
+				<Avatar src={AVATAR_URL} alt="" radius="none" className="size-full" />
 			</Button>
 			<MenuContent popover={{ placement: "bottom end" }} className="min-w-56">
 				<MenuHeader separator>
-					<span className="block">{user.name}</span>
+					<span className="block">{user?.name ?? "Gongaji Admin"}</span>
 					<span className="font-normal text-muted-foreground">
-						{user.email}
+						{user?.email ?? "admin@gongaji.id"} · {user?.roleLabel}
 					</span>
 				</MenuHeader>
 				<MenuItem textValue="Profile">
@@ -121,7 +120,7 @@ function UserMenu() {
 					))}
 				</MenuSection>
 				<MenuSeparator />
-				<MenuItem variant="destructive" textValue="Log out">
+				<MenuItem variant="destructive" textValue="Log out" onAction={logout}>
 					<MenuIcon aria-hidden="true" className="text-current">
 						<span className="iconify ph--sign-out" />
 					</MenuIcon>

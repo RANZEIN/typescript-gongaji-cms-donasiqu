@@ -7,40 +7,67 @@
 
 // ------------------------------------------------------------------ navigation
 
+import type { UserRole } from "#/hooks/use-auth";
+
 export type NavItem = {
 	label: string;
+	mitraLabel?: string;
 	icon: string;
 	href: string;
 	badge?: string;
 	current?: boolean;
+	roles?: UserRole[];
 };
 
-export type NavGroup = { title: string; items: NavItem[] };
+export type NavGroup = {
+	title: string;
+	roles?: UserRole[];
+	items: NavItem[];
+};
 
 export const navGroups: NavGroup[] = [
 	{
 		title: "Crowdfunding",
 		items: [
-			{ label: "Overview", icon: "ph--house", href: "/", current: true },
+			{
+				label: "Overview",
+				mitraLabel: "Dashboard Mitra",
+				icon: "ph--house",
+				href: "/",
+				current: true,
+			},
 			{
 				label: "Campaign",
+				mitraLabel: "Campaign Saya",
 				icon: "ph--megaphone",
 				href: "/campaigns",
 				badge: "24",
 			},
 			{
 				label: "Verifikasi KYC / KYB",
+				mitraLabel: "Profil & Verifikasi",
 				icon: "ph--identification-card",
 				href: "/verifications",
 				badge: "6",
 			},
-			{ label: "Donasi & Transaksi", icon: "ph--hand-coins", href: "#" },
+			{
+				label: "Donasi & Transaksi",
+				mitraLabel: "Donasi Masuk",
+				icon: "ph--hand-coins",
+				href: "#",
+			},
 			{ label: "Pencairan Dana", icon: "ph--bank", href: "#", badge: "4" },
-			{ label: "Laporan Penggunaan", icon: "ph--file-text", href: "#" },
+			{
+				label: "Laporan Penggunaan",
+				mitraLabel: "Penggunaan & Update",
+				icon: "ph--file-text",
+				href: "#",
+			},
 		],
 	},
 	{
 		title: "Operasional",
+		roles: ["admin"],
 		items: [
 			{
 				label: "Komplain & Risiko",
@@ -58,6 +85,7 @@ export const navGroups: NavGroup[] = [
 	},
 	{
 		title: "Administrasi",
+		roles: ["admin"],
 		items: [
 			{ label: "User & Peran Admin", icon: "ph--users-three", href: "#" },
 			{ label: "Audit Log", icon: "ph--clock-counter-clockwise", href: "#" },
