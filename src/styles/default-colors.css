@@ -102,7 +102,7 @@
 	--subtitle-foreground: oklch(87% 0 0);
 
 	--subtle: var(--muted);
-	--surface-background: oklch(0.269 0 0 / 70%);
+	--surface-background: oklch(0.185 0 0);
 	--overlay: var(--popover);
 
 	--border-strong: oklch(37.1% 0 0);

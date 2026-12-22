@@ -1,5 +1,10 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { SidebarBase, SidebarOverlayElement } from "#/components/jk/sidebar";
+import {
+	SidebarBase,
+	SidebarClose,
+	SidebarOverlayElement,
+	useSidebarContext,
+} from "#/components/jk/sidebar";
 import { type NavItem, navGroups } from "#/data/analytics";
 import { type UserRole, useAuth } from "#/hooks/use-auth";
 import { BrandLogo } from "./brand-logo";
@@ -8,10 +13,12 @@ function SidebarNavItem({
 	item,
 	pathname,
 	role,
+	onNavigate,
 }: {
 	item: NavItem;
 	pathname: string;
 	role: UserRole;
+	onNavigate?: () => void;
 }) {
 	const displayLabel =
 		role === "mitra" && item.mitraLabel ? item.mitraLabel : item.label;
@@ -55,6 +62,7 @@ function SidebarNavItem({
 				to={item.href}
 				activeOptions={{ exact: item.href === "/" }}
 				aria-current={isCurrent ? "page" : undefined}
+				onClick={onNavigate}
 				className={itemClass}
 			>
 				{inner}
@@ -66,6 +74,7 @@ function SidebarNavItem({
 export function AppSidebar() {
 	const pathname = useRouterState({ select: (s) => s.location.pathname });
 	const { user } = useAuth();
+	const { closeSidebar } = useSidebarContext();
 	const role: UserRole = user?.role ?? "admin";
 	const visibleGroups = navGroups.filter(
 		(g) => !g.roles || g.roles.includes(role),
@@ -75,9 +84,12 @@ export function AppSidebar() {
 		<>
 			<SidebarOverlayElement className="invisible opacity-0 transition-all duration-200 ease-linear fx-open:visible fx-open:opacity-100 md:hidden" />
 
-			<SidebarBase className="fixed inset-y-0 left-0 z-50 flex w-11/12 max-w-64 -translate-x-full flex-col border-r border-border bg-surface-background transition-transform duration-200 ease-linear fx-open:translate-x-0 md:w-64 md:translate-x-0 md:transition-none">
-				<div className="flex h-16 shrink-0 items-center px-5">
+			<SidebarBase className="fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] -translate-x-full flex-col border-r border-border bg-card shadow-xl transition-transform duration-200 ease-linear fx-open:translate-x-0 md:w-64 md:translate-x-0 md:bg-surface-background md:shadow-none md:transition-none">
+				<div className="flex h-16 shrink-0 items-center justify-between px-5">
 					<BrandLogo />
+					<SidebarClose aria-label="Tutup sidebar" className="md:hidden">
+						<span aria-hidden="true" className="iconify ph--x size-4" />
+					</SidebarClose>
 				</div>
 
 				<nav
@@ -105,6 +117,7 @@ export function AppSidebar() {
 											item={item}
 											pathname={pathname}
 											role={role}
+											onNavigate={closeSidebar}
 										/>
 									))}
 							</ul>

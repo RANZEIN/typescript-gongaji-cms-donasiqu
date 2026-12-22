@@ -174,7 +174,7 @@ function CampaignsPage() {
 							aria-label="Filter status"
 							selectedKey={statusFilter}
 							onSelectionChange={(k) => setStatusFilter(String(k))}
-							className="w-40"
+							className="w-full sm:w-40"
 						>
 							<SelectTrigger size="sm" />
 							<SelectContent items={statusFilters}>
@@ -186,7 +186,7 @@ function CampaignsPage() {
 							aria-label="Filter kategori"
 							selectedKey={categoryFilter}
 							onSelectionChange={(k) => setCategoryFilter(String(k))}
-							className="w-44"
+							className="w-full sm:w-44"
 						>
 							<SelectTrigger size="sm" />
 							<SelectContent items={categoryFilters}>

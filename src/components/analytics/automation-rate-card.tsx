@@ -34,7 +34,7 @@ export function AutomationRateCard() {
 					<Select
 						aria-label="Filter kategori"
 						defaultSelectedKey="all"
-						className="w-44"
+						className="w-full sm:w-44"
 					>
 						<SelectTrigger size="sm" />
 						<SelectContent items={filters}>

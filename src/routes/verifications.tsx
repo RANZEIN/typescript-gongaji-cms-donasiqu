@@ -193,7 +193,7 @@ function VerificationsPage() {
 							aria-label="Filter status verifikasi"
 							selectedKey={statusFilter}
 							onSelectionChange={(k) => setStatusFilter(String(k))}
-							className="w-40"
+							className="w-full sm:w-40"
 						>
 							<SelectTrigger size="sm" />
 							<SelectContent items={statusFilters}>
@@ -205,7 +205,7 @@ function VerificationsPage() {
 							aria-label="Filter tipe mitra"
 							selectedKey={typeFilter}
 							onSelectionChange={(k) => setTypeFilter(String(k))}
-							className="w-44"
+							className="w-full sm:w-44"
 						>
 							<SelectTrigger size="sm" />
 							<SelectContent items={typeFilters}>
