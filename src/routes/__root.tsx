@@ -17,7 +17,9 @@ export const Route = createRootRoute({
 			{ name: "viewport", content: "width=device-width, initial-scale=1" },
 			{ title: "Overview — DonasiQu CMS" },
 		],
-		links: [{ rel: "icon", href: "/favicon.ico" }],
+		links: [
+			{ rel: "icon", type: "image/svg+xml", href: "/donasiqu-logogram.svg" },
+		],
 	}),
 	shellComponent: RootDocument,
 });
