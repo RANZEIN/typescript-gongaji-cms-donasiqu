@@ -11,6 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CampaignsRouteImport } from './routes/campaigns'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as VerificationsRouteImport } from './routes/verifications'
 
 const IndexRoute = IndexRouteImport.update({
@@ -23,6 +25,16 @@ const CampaignsRoute = CampaignsRouteImport.update({
   path: '/campaigns',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VerificationsRoute = VerificationsRouteImport.update({
   id: '/verifications',
   path: '/verifications',
@@ -32,30 +44,44 @@ const VerificationsRoute = VerificationsRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/campaigns': typeof CampaignsRoute
+  '/profile': typeof ProfileRoute
+  '/settings': typeof SettingsRoute
   '/verifications': typeof VerificationsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/campaigns': typeof CampaignsRoute
+  '/profile': typeof ProfileRoute
+  '/settings': typeof SettingsRoute
   '/verifications': typeof VerificationsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/campaigns': typeof CampaignsRoute
+  '/profile': typeof ProfileRoute
+  '/settings': typeof SettingsRoute
   '/verifications': typeof VerificationsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/campaigns' | '/verifications'
+  fullPaths: '/' | '/campaigns' | '/profile' | '/settings' | '/verifications'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/campaigns' | '/verifications'
-  id: '__root__' | '/' | '/campaigns' | '/verifications'
+  to: '/' | '/campaigns' | '/profile' | '/settings' | '/verifications'
+  id:
+    | '__root__'
+    | '/'
+    | '/campaigns'
+    | '/profile'
+    | '/settings'
+    | '/verifications'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CampaignsRoute: typeof CampaignsRoute
+  ProfileRoute: typeof ProfileRoute
+  SettingsRoute: typeof SettingsRoute
   VerificationsRoute: typeof VerificationsRoute
 }
 
@@ -75,6 +101,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CampaignsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/verifications': {
       id: '/verifications'
       path: '/verifications'
@@ -88,6 +128,8 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CampaignsRoute: CampaignsRoute,
+  ProfileRoute: ProfileRoute,
+  SettingsRoute: SettingsRoute,
   VerificationsRoute: VerificationsRoute,
 }
 export const routeTree = rootRouteImport

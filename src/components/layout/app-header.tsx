@@ -1,4 +1,4 @@
-import { Link, useRouterState } from "@tanstack/react-router";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { Avatar } from "#/components/jk/avatar";
 import { Button } from "#/components/jk/button";
 import { Input, InputGroup, InputLeading } from "#/components/jk/input";
@@ -35,6 +35,8 @@ const ROUTE_TITLES: Record<string, string> = {
 	"/": "Overview",
 	"/campaigns": "Campaign",
 	"/verifications": "Verifikasi KYC / KYB",
+	"/profile": "Profile",
+	"/settings": "Settings",
 };
 
 function Breadcrumb() {
@@ -76,6 +78,7 @@ function Breadcrumb() {
 
 /** Avatar du header : profil, reglages, apparence (clair / sombre / systeme), deconnexion. */
 function UserMenu() {
+	const navigate = useNavigate();
 	const { mode, setMode } = useTheme();
 	const { fontSize, setFontSize } = useFontSize();
 	const { user, logout } = useAuth();
@@ -95,13 +98,19 @@ function UserMenu() {
 						{user?.email ?? "admin@gongaji.id"} · {user?.roleLabel}
 					</span>
 				</MenuHeader>
-				<MenuItem textValue="Profile">
+				<MenuItem
+					textValue="Profile"
+					onAction={() => navigate({ to: "/profile" })}
+				>
 					<MenuIcon aria-hidden="true">
 						<span className="iconify ph--user-circle" />
 					</MenuIcon>
 					<MenuLabel>Profile</MenuLabel>
 				</MenuItem>
-				<MenuItem textValue="Settings">
+				<MenuItem
+					textValue="Settings"
+					onAction={() => navigate({ to: "/settings" })}
+				>
 					<MenuIcon aria-hidden="true">
 						<span className="iconify ph--gear-six" />
 					</MenuIcon>

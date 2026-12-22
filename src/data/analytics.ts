@@ -89,7 +89,7 @@ export const navGroups: NavGroup[] = [
 		items: [
 			{ label: "User & Peran Admin", icon: "ph--users-three", href: "#" },
 			{ label: "Audit Log", icon: "ph--clock-counter-clockwise", href: "#" },
-			{ label: "Pengaturan Sistem", icon: "ph--gear-six", href: "#" },
+			{ label: "Pengaturan Sistem", icon: "ph--gear-six", href: "/settings" },
 		],
 	},
 ];
