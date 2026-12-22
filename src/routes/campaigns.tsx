@@ -140,8 +140,8 @@ function CampaignsPage() {
 
 			{/* Main Campaign Table Card */}
 			<Card className="flex min-w-0 flex-col gap-4">
-				<div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-					<div>
+				<div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+					<div className="shrink-0">
 						<h2 className="text-base font-medium tracking-tight text-title-foreground">
 							Daftar &amp; Antrean Moderasi Campaign
 						</h2>
@@ -150,8 +150,8 @@ function CampaignsPage() {
 						</p>
 					</div>
 
-					<div className="flex flex-wrap items-center gap-2">
-						<div className="w-full sm:w-56">
+					<div className="flex flex-wrap items-center gap-2 xl:flex-nowrap">
+						<div className="min-w-48 flex-1 xl:w-60 xl:flex-none">
 							<InputGroup size="sm" className="rounded-[10px]">
 								<InputLeading absolute>
 									<span
@@ -174,7 +174,7 @@ function CampaignsPage() {
 							aria-label="Filter status"
 							selectedKey={statusFilter}
 							onSelectionChange={(k) => setStatusFilter(String(k))}
-							className="w-full sm:w-40"
+							className="min-w-36 flex-1 sm:w-40 sm:flex-none"
 						>
 							<SelectTrigger size="sm" />
 							<SelectContent items={statusFilters}>
@@ -186,7 +186,7 @@ function CampaignsPage() {
 							aria-label="Filter kategori"
 							selectedKey={categoryFilter}
 							onSelectionChange={(k) => setCategoryFilter(String(k))}
-							className="w-full sm:w-44"
+							className="min-w-40 flex-1 sm:w-44 sm:flex-none"
 						>
 							<SelectTrigger size="sm" />
 							<SelectContent items={categoryFilters}>
@@ -196,7 +196,147 @@ function CampaignsPage() {
 					</div>
 				</div>
 
-				<div className="overflow-x-auto">
+				{/* Mobile Card List (< md) — mencegah tabel terpotong & teks terjepit */}
+				<div className="divide-y divide-border md:hidden">
+					{filtered.length === 0 ? (
+						<p className="py-10 text-center text-sm text-muted-foreground">
+							Tidak ada campaign yang cocok dengan filter saat ini.
+						</p>
+					) : (
+						filtered.map((item) => {
+							const pct = Math.min(
+								100,
+								Math.round((item.collected / item.target) * 100),
+							);
+							const meta = STATUS_META[item.status];
+							return (
+								<div key={item.id} className="flex flex-col gap-3 py-3.5">
+									<div className="flex items-center justify-between gap-2">
+										<div className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
+											<span className="font-mono">{item.id}</span>
+											<span>·</span>
+											<span className="truncate">{item.category}</span>
+										</div>
+										<Badge variant={meta.variant} radius="full">
+											{meta.label}
+										</Badge>
+									</div>
+
+									<div className="flex flex-col gap-1">
+										<button
+											type="button"
+											onClick={() => setSelected(item)}
+											className="cursor-pointer text-left text-sm font-medium text-title-foreground transition-colors hover:text-primary"
+										>
+											{item.title}
+										</button>
+										<div className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+											<span>{item.campaigner.name}</span>
+											{item.campaigner.verified && (
+												<span
+													title="Terverifikasi KYC/KYB"
+													className="iconify ph--seal-check-fill size-3.5 text-primary"
+												/>
+											)}
+											<span>·</span>
+											<span>{item.campaigner.type}</span>
+										</div>
+									</div>
+
+									<div className="flex flex-col gap-1.5">
+										<Meter
+											aria-label={`${item.title} progress`}
+											value={pct}
+											showValue={false}
+											variant={meterVariant(pct)}
+										/>
+										<div className="flex items-center justify-between gap-2 text-xs tabular-nums">
+											<span className="whitespace-nowrap font-medium text-foreground">
+												{currencyFormat.format(item.collected)}
+											</span>
+											<span className="whitespace-nowrap text-muted-foreground">
+												{pct}% · {numberFormat.format(item.donors)} donatur
+											</span>
+										</div>
+									</div>
+
+									<div className="flex items-center justify-between gap-2 pt-0.5">
+										<span className="text-xs text-muted-foreground">
+											Sisa {item.daysLeft} hari
+										</span>
+										<div className="inline-flex items-center gap-1">
+											<Button
+												variant="outline"
+												size="xs"
+												onPress={() => setSelected(item)}
+											>
+												Detail
+											</Button>
+											{isAdmin && (
+												<Menu>
+													<Button
+														variant="ghost"
+														size="icon-xs"
+														aria-label={`Moderasi ${item.title}`}
+													>
+														<span
+															aria-hidden="true"
+															className="iconify ph--dots-three-vertical-bold size-4"
+														/>
+													</Button>
+													<MenuContent
+														popover={{ placement: "bottom end" }}
+														className="min-w-48"
+													>
+														<MenuItem
+															textValue="Approve & Publish"
+															onAction={() => updateStatus(item.id, "live")}
+														>
+															<MenuLabel>Approve &amp; Publish</MenuLabel>
+														</MenuItem>
+														<MenuItem
+															textValue="Jadwalkan"
+															onAction={() =>
+																updateStatus(item.id, "scheduled")
+															}
+														>
+															<MenuLabel>Jadwalkan Tayang</MenuLabel>
+														</MenuItem>
+														<MenuItem
+															textValue="Minta Revisi"
+															onAction={() =>
+																updateStatus(item.id, "revision_required")
+															}
+														>
+															<MenuLabel>Minta Revisi</MenuLabel>
+														</MenuItem>
+														<MenuSeparator />
+														<MenuItem
+															textValue="Jeda Campaign"
+															onAction={() => updateStatus(item.id, "paused")}
+														>
+															<MenuLabel>Jeda (Pause)</MenuLabel>
+														</MenuItem>
+														<MenuItem
+															variant="destructive"
+															textValue="Tutup Campaign"
+															onAction={() => updateStatus(item.id, "closed")}
+														>
+															<MenuLabel>Tutup Campaign</MenuLabel>
+														</MenuItem>
+													</MenuContent>
+												</Menu>
+											)}
+										</div>
+									</div>
+								</div>
+							);
+						})
+					)}
+				</div>
+
+				{/* Desktop Table (>= md) */}
+				<div className="hidden overflow-x-auto md:block">
 					<table className="w-full border-collapse text-left text-sm">
 						<thead>
 							<tr className="border-b border-border text-xs font-medium text-muted-foreground">
@@ -262,7 +402,7 @@ function CampaignsPage() {
 												{item.category}
 											</td>
 
-											<td className="min-w-48 py-3 pr-4 align-top">
+											<td className="min-w-60 py-3 pr-4 align-top">
 												<div className="flex flex-col gap-1.5">
 													<Meter
 														aria-label={`${item.title} progress`}
@@ -270,11 +410,11 @@ function CampaignsPage() {
 														showValue={false}
 														variant={meterVariant(pct)}
 													/>
-													<div className="flex items-center justify-between gap-2 text-xs tabular-nums">
-														<span className="font-medium text-foreground">
+													<div className="flex items-center justify-between gap-3 text-xs tabular-nums">
+														<span className="whitespace-nowrap font-medium text-foreground">
 															{currencyFormat.format(item.collected)}
 														</span>
-														<span className="text-muted-foreground">
+														<span className="whitespace-nowrap text-muted-foreground">
 															{pct}% · {numberFormat.format(item.donors)}{" "}
 															donatur
 														</span>

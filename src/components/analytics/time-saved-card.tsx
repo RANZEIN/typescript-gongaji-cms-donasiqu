@@ -49,7 +49,7 @@ export function TimeSavedCard() {
 							style={{ background: `var(--${t.color})` }}
 						/>
 						<span className="flex-1 text-muted-foreground">{t.team}</span>
-						<span className="w-16 text-right text-foreground tabular-nums">
+						<span className="whitespace-nowrap text-right text-foreground tabular-nums">
 							Rp {t.hours} jt
 						</span>
 						<span className="w-10 text-right text-muted-foreground tabular-nums">

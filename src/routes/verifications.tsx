@@ -159,8 +159,8 @@ function VerificationsPage() {
 
 			{/* Main Verification Queue Card */}
 			<Card className="flex min-w-0 flex-col gap-4">
-				<div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-					<div>
+				<div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+					<div className="shrink-0">
 						<h2 className="text-base font-medium tracking-tight text-title-foreground">
 							Antrean Review KYC &amp; KYB
 						</h2>
@@ -169,8 +169,8 @@ function VerificationsPage() {
 						</p>
 					</div>
 
-					<div className="flex flex-wrap items-center gap-2">
-						<div className="w-full sm:w-56">
+					<div className="flex flex-wrap items-center gap-2 xl:flex-nowrap">
+						<div className="min-w-48 flex-1 xl:w-60 xl:flex-none">
 							<InputGroup size="sm" className="rounded-[10px]">
 								<InputLeading absolute>
 									<span
@@ -193,7 +193,7 @@ function VerificationsPage() {
 							aria-label="Filter status verifikasi"
 							selectedKey={statusFilter}
 							onSelectionChange={(k) => setStatusFilter(String(k))}
-							className="w-full sm:w-40"
+							className="min-w-36 flex-1 sm:w-40 sm:flex-none"
 						>
 							<SelectTrigger size="sm" />
 							<SelectContent items={statusFilters}>
@@ -205,7 +205,7 @@ function VerificationsPage() {
 							aria-label="Filter tipe mitra"
 							selectedKey={typeFilter}
 							onSelectionChange={(k) => setTypeFilter(String(k))}
-							className="w-full sm:w-44"
+							className="min-w-40 flex-1 sm:w-44 sm:flex-none"
 						>
 							<SelectTrigger size="sm" />
 							<SelectContent items={typeFilters}>
@@ -215,7 +215,136 @@ function VerificationsPage() {
 					</div>
 				</div>
 
-				<div className="overflow-x-auto">
+				{/* Mobile Card List (< md) */}
+				<div className="divide-y divide-border md:hidden">
+					{filtered.length === 0 ? (
+						<p className="py-10 text-center text-sm text-muted-foreground">
+							Tidak ada data verifikasi yang cocok dengan filter saat ini.
+						</p>
+					) : (
+						filtered.map((item) => {
+							const meta = VERIFICATION_STATUS_META[item.status];
+							const validDocs = item.documents.filter(
+								(d) => d.status === "valid",
+							).length;
+							return (
+								<div key={item.id} className="flex flex-col gap-2.5 py-3.5">
+									<div className="flex items-center justify-between gap-2">
+										<div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+											<span className="font-mono">{item.id}</span>
+											<span>·</span>
+											<span>
+												{item.type === "Institusi" ? "KYB" : "KYC"} ·{" "}
+												{item.type}
+											</span>
+										</div>
+										<Badge variant={meta.variant} radius="full">
+											{meta.label}
+										</Badge>
+									</div>
+
+									<div className="flex flex-col gap-0.5">
+										<button
+											type="button"
+											onClick={() => openDetail(item)}
+											className="cursor-pointer text-left text-sm font-medium text-title-foreground transition-colors hover:text-primary"
+										>
+											{item.legalName}
+										</button>
+										<span className="text-xs text-muted-foreground">
+											PIC: {item.picName} · {item.city}
+										</span>
+									</div>
+
+									<div className="flex items-center justify-between gap-2 text-xs">
+										<span className="truncate text-muted-foreground">
+											{item.bankAccount.bank} · {item.bankAccount.number}
+										</span>
+										<span className="shrink-0 tabular-nums text-foreground">
+											{validDocs}/{item.documents.length} valid
+										</span>
+									</div>
+
+									<div className="flex items-center justify-between gap-2 pt-0.5">
+										<span className="text-xs text-muted-foreground">
+											{item.submittedAt}
+										</span>
+										<div className="inline-flex items-center gap-1">
+											<Button
+												variant="outline"
+												size="xs"
+												onPress={() => openDetail(item)}
+											>
+												{isAdmin ? "Periksa" : "Lihat Status"}
+											</Button>
+											{isAdmin && (
+												<Menu>
+													<Button
+														variant="ghost"
+														size="icon-xs"
+														aria-label={`Aksi ${item.legalName}`}
+													>
+														<span
+															aria-hidden="true"
+															className="iconify ph--dots-three-vertical-bold size-4"
+														/>
+													</Button>
+													<MenuContent
+														popover={{ placement: "bottom end" }}
+														className="min-w-48"
+													>
+														<MenuItem
+															textValue="Mulai Review"
+															onAction={() =>
+																updateStatus(item.id, "under_review")
+															}
+														>
+															<MenuLabel>Tandai Under Review</MenuLabel>
+														</MenuItem>
+														<MenuItem
+															textValue="Approve"
+															onAction={() => updateStatus(item.id, "approved")}
+														>
+															<MenuLabel>Approve KYC / KYB</MenuLabel>
+														</MenuItem>
+														<MenuItem
+															textValue="Minta Revisi"
+															onAction={() =>
+																updateStatus(item.id, "revision_required")
+															}
+														>
+															<MenuLabel>Minta Revisi Data</MenuLabel>
+														</MenuItem>
+														<MenuSeparator />
+														<MenuItem
+															variant="destructive"
+															textValue="Tolak"
+															onAction={() => updateStatus(item.id, "rejected")}
+														>
+															<MenuLabel>Tolak Pengajuan</MenuLabel>
+														</MenuItem>
+														<MenuItem
+															variant="destructive"
+															textValue="Suspend"
+															onAction={() =>
+																updateStatus(item.id, "suspended")
+															}
+														>
+															<MenuLabel>Suspend Mitra</MenuLabel>
+														</MenuItem>
+													</MenuContent>
+												</Menu>
+											)}
+										</div>
+									</div>
+								</div>
+							);
+						})
+					)}
+				</div>
+
+				{/* Desktop Table (>= md) */}
+				<div className="hidden overflow-x-auto md:block">
 					<table className="w-full border-collapse text-left text-sm">
 						<thead>
 							<tr className="border-b border-border text-xs font-medium text-muted-foreground">
