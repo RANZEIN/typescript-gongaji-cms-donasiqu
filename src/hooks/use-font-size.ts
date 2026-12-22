@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 export type FontSizeMode = "sm" | "md" | "lg";
 
 const STORAGE_KEY = "fontSize";
+const SYNC_EVENT = "donasiqu-font-size-change";
 
 const FONT_SIZE_PX: Record<FontSizeMode, string> = {
 	sm: "14px",
@@ -30,6 +31,18 @@ export function useFontSize() {
 		const initial = readFontSize();
 		apply(initial);
 		setFontSizeState(initial);
+
+		const onSync = () => {
+			const next = readFontSize();
+			apply(next);
+			setFontSizeState(next);
+		};
+		window.addEventListener(SYNC_EVENT, onSync);
+		window.addEventListener("storage", onSync);
+		return () => {
+			window.removeEventListener(SYNC_EVENT, onSync);
+			window.removeEventListener("storage", onSync);
+		};
 	}, []);
 
 	const setFontSize = useCallback((next: FontSizeMode) => {
@@ -41,6 +54,7 @@ export function useFontSize() {
 		}
 		apply(next);
 		setFontSizeState(next);
+		window.dispatchEvent(new Event(SYNC_EVENT));
 	}, []);
 
 	return { fontSize, setFontSize };

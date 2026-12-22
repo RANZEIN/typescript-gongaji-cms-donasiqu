@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 export type ThemeMode = "light" | "dark" | "system";
 
 const STORAGE_KEY = "theme";
+const SYNC_EVENT = "donasiqu-theme-change";
 const darkQuery = () => window.matchMedia("(prefers-color-scheme: dark)");
 
 function readMode(): ThemeMode {
@@ -35,6 +36,13 @@ export function useTheme() {
 
 	useEffect(() => {
 		setModeState(readMode());
+		const onSync = () => setModeState(readMode());
+		window.addEventListener(SYNC_EVENT, onSync);
+		window.addEventListener("storage", onSync);
+		return () => {
+			window.removeEventListener(SYNC_EVENT, onSync);
+			window.removeEventListener("storage", onSync);
+		};
 	}, []);
 
 	useEffect(() => {
@@ -54,6 +62,7 @@ export function useTheme() {
 		}
 		apply(next);
 		setModeState(next);
+		window.dispatchEvent(new Event(SYNC_EVENT));
 	}, []);
 
 	return { mode, setMode };
