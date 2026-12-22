@@ -8,6 +8,7 @@ import { SidebarProvider } from "#/components/jk/sidebar";
 import { AppHeader } from "#/components/layout/app-header";
 import { AppSidebar } from "#/components/layout/app-sidebar";
 import { AuthProvider, useAuth } from "#/hooks/use-auth";
+import { PreferencesProvider } from "#/hooks/use-preferences";
 
 // Theme & font size tersimpan, fallback ke sistem / default.
 const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem('theme');var t=(s==='light'||s==='dark')?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var r=document.documentElement;r.classList.add(t);r.style.colorScheme=t;var f=localStorage.getItem('fontSize');if(f==='sm')r.style.fontSize='14px';else if(f==='lg')r.style.fontSize='18px';}catch(e){}})();`;
@@ -56,9 +57,11 @@ function RootDocument({ children }: { children: ReactNode }) {
 				<HeadContent />
 			</head>
 			<body className="min-h-dvh bg-background font-sans text-foreground antialiased">
-				<AuthProvider>
-					<AuthenticatedShell>{children}</AuthenticatedShell>
-				</AuthProvider>
+				<PreferencesProvider>
+					<AuthProvider>
+						<AuthenticatedShell>{children}</AuthenticatedShell>
+					</AuthProvider>
+				</PreferencesProvider>
 				<Scripts />
 			</body>
 		</html>
