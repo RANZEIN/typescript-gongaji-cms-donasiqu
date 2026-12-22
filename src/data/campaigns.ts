@@ -305,4 +305,3 @@ export const currencyFormat = new Intl.NumberFormat("id-ID", {
 	currency: "IDR",
 	maximumFractionDigits: 0,
 });
-

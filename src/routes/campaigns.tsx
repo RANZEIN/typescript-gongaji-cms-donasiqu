@@ -452,4 +452,3 @@ function CampaignsPage() {
 		</div>
 	);
 }
-

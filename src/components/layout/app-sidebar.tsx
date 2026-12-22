@@ -10,28 +10,49 @@ function SidebarNavItem({
 	item: NavItem;
 	pathname: string;
 }) {
+	const itemClass =
+		"flex h-8 w-full items-center gap-2 rounded-lg border border-transparent px-2.5 text-sm text-muted-foreground transition-colors hover:bg-(--overlay-light) hover:text-foreground aria-[current=page]:border-border aria-[current=page]:bg-card aria-[current=page]:text-foreground aria-[current=page]:shadow-xs";
+
+	const inner = (
+		<>
+			<span
+				aria-hidden="true"
+				className={`iconify size-3.5 shrink-0 ${item.icon} in-aria-[current=page]:text-primary`}
+			/>
+			<span className="flex-1 truncate text-left">{item.label}</span>
+			{item.badge && (
+				<span className="shrink-0 rounded-md bg-card px-1.5 text-xs tabular-nums text-foreground shadow-xs ring-1 ring-border">
+					{item.badge}
+				</span>
+			)}
+		</>
+	);
+
+	if (item.href === "#") {
+		return (
+			<li>
+				<span
+					aria-disabled="true"
+					className={`${itemClass} cursor-default hover:bg-transparent hover:text-muted-foreground`}
+				>
+					{inner}
+				</span>
+			</li>
+		);
+	}
+
 	const isCurrent =
-		item.href !== "#" &&
-		(item.href === "/" ? pathname === "/" : pathname.startsWith(item.href));
+		item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
 
 	return (
 		<li>
 			<Link
-				to={item.href === "#" ? "/" : item.href}
-				disabled={item.href === "#"}
+				to={item.href}
+				activeOptions={{ exact: item.href === "/" }}
 				aria-current={isCurrent ? "page" : undefined}
-				className="flex h-8 items-center gap-2 rounded-lg border border-transparent px-2.5 text-sm text-muted-foreground transition-colors hover:bg-(--overlay-light) hover:text-foreground aria-[current=page]:border-border aria-[current=page]:bg-card aria-[current=page]:text-foreground aria-[current=page]:shadow-xs data-disabled:pointer-events-none data-disabled:opacity-75"
+				className={itemClass}
 			>
-				<span
-					aria-hidden="true"
-					className={`iconify size-3.5 shrink-0 ${item.icon} in-aria-[current=page]:text-primary`}
-				/>
-				<span className="flex-1 truncate">{item.label}</span>
-				{item.badge && (
-					<span className="shrink-0 rounded-md bg-card px-1.5 text-xs tabular-nums text-foreground shadow-xs ring-1 ring-border">
-						{item.badge}
-					</span>
-				)}
+				{inner}
 			</Link>
 		</li>
 	);
