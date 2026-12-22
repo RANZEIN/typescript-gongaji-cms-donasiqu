@@ -35,6 +35,9 @@ const ROUTE_TITLES: Record<string, string> = {
 	"/": "Overview",
 	"/campaigns": "Campaign",
 	"/verifications": "Verifikasi KYC / KYB",
+	"/donations": "Donasi & Transaksi",
+	"/disbursements": "Pencairan Dana",
+	"/reports": "Laporan Penggunaan",
 	"/profile": "Profile",
 	"/settings": "Settings",
 };
