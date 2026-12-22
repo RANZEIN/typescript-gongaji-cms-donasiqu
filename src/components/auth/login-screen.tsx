@@ -4,9 +4,11 @@ import { Button } from "#/components/jk/button";
 import { Card } from "#/components/jk/card";
 import { Input, InputGroup, InputLeading, Label } from "#/components/jk/input";
 import { DEMO_USERS, type UserRole, useAuth } from "#/hooks/use-auth";
+import { useTheme } from "#/hooks/use-theme";
 
 export function LoginScreen() {
 	const { login } = useAuth();
+	const { resolvedTheme, setMode } = useTheme();
 	const [role, setRole] = useState<UserRole>("admin");
 	const [email, setEmail] = useState(DEMO_USERS.admin.email);
 	const [password, setPassword] = useState("••••••••••••");
@@ -22,7 +24,24 @@ export function LoginScreen() {
 	}
 
 	return (
-		<div className="flex min-h-dvh items-center justify-center bg-background p-4">
+		<div className="relative flex min-h-dvh flex-col items-center justify-center bg-background px-4 py-8">
+			<div className="absolute top-4 right-4">
+				<Button
+					variant="outline"
+					size="icon-sm"
+					aria-label="Ganti tema"
+					onPress={() => setMode(resolvedTheme === "dark" ? "light" : "dark")}
+					className="size-8 rounded-[10px]"
+				>
+					<span
+						aria-hidden="true"
+						className={`iconify size-4 ${
+							resolvedTheme === "dark" ? "ph--sun" : "ph--moon"
+						}`}
+					/>
+				</Button>
+			</div>
+
 			<div className="flex w-full max-w-md flex-col gap-5">
 				{/* Brand Header */}
 				<div className="flex flex-col items-center gap-2 text-center">
@@ -42,7 +61,7 @@ export function LoginScreen() {
 					</p>
 				</div>
 
-				<Card className="flex flex-col gap-5 p-6">
+				<Card className="flex flex-col gap-5 p-4 sm:p-6">
 					<div className="flex flex-col gap-1">
 						<h1 className="text-base font-semibold tracking-tight text-title-foreground">
 							Masuk ke Dashboard
@@ -53,7 +72,7 @@ export function LoginScreen() {
 					</div>
 
 					{/* Role Selector Cards */}
-					<div className="grid grid-cols-2 gap-2.5">
+					<div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
 						<button
 							type="button"
 							onClick={() => selectRole("admin")}
@@ -161,4 +180,3 @@ export function LoginScreen() {
 		</div>
 	);
 }
-
