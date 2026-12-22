@@ -16,8 +16,8 @@ export function TimeSavedCard() {
 	return (
 		<Card className="flex min-w-0 flex-col">
 			<CardHeading
-				title="Time saved by team"
-				description="Hours returned this period"
+				title="Dana terkumpul per kategori"
+				description="Distribusi program periode ini"
 			/>
 
 			<div className="relative mx-auto size-40">
@@ -28,15 +28,15 @@ export function TimeSavedCard() {
 					config={config}
 					variant="donut"
 					containerHeight={160}
-					valueFormatter={(v) => `${v}h`}
+					valueFormatter={(v) => `Rp ${v} jt`}
 					pieProps={{ innerRadius: "72%", paddingAngle: 2, cornerRadius: 3 }}
 					className="size-full"
 				/>
 				<div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
 					<span className="text-xl font-medium tracking-tight text-title-foreground tabular-nums">
-						{totalHoursSaved}h
+						{totalHoursSaved} jt
 					</span>
-					<span className="text-sm text-muted-foreground">saved</span>
+					<span className="text-sm text-muted-foreground">terkumpul</span>
 				</div>
 			</div>
 
@@ -49,8 +49,8 @@ export function TimeSavedCard() {
 							style={{ background: `var(--${t.color})` }}
 						/>
 						<span className="flex-1 text-muted-foreground">{t.team}</span>
-						<span className="w-12 text-right text-foreground tabular-nums">
-							{t.hours}h
+						<span className="w-16 text-right text-foreground tabular-nums">
+							Rp {t.hours} jt
 						</span>
 						<span className="w-10 text-right text-muted-foreground tabular-nums">
 							{share(t.hours)}%

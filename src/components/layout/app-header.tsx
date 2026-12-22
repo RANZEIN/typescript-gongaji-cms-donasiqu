@@ -15,8 +15,8 @@ import { SidebarToggler } from "#/components/jk/sidebar";
 import { type ThemeMode, useTheme } from "#/hooks/use-theme";
 
 const user = {
-	name: "Alex Morgan",
-	email: "alex@axon.dev",
+	name: "Gongaji Admin",
+	email: "admin@gongaji.id",
 	avatar: "/avatar.webp",
 };
 
@@ -39,7 +39,7 @@ function Breadcrumb() {
 						href="/"
 						className="transition-colors duration-150 hover:text-foreground"
 					>
-						Workspace
+						Super Admin
 					</a>
 					<span
 						aria-hidden="true"
@@ -51,7 +51,7 @@ function Breadcrumb() {
 						aria-current="page"
 						className="truncate text-subtitle-foreground"
 					>
-						Analytics
+						Overview
 					</span>
 				</li>
 			</ol>

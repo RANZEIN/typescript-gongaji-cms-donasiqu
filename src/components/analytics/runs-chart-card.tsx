@@ -5,13 +5,13 @@ import { dailyRuns, numberFormat, totalRuns } from "#/data/analytics";
 import { CardHeading } from "./card-heading";
 
 const config = {
-	automated: { label: "Automated", color: "chart-1" },
+	automated: { label: "Donasi Lunas", color: "chart-1" },
 	// Teinte claire de chart-2, melangee a la surface de la carte : suit le theme.
 	reviewed: {
-		label: "Reviewed",
+		label: "Guest Checkout",
 		color: "color-mix(in oklab, var(--chart-2) 45%, var(--card))",
 	},
-	failed: { label: "Failed", color: "var(--destructive)" },
+	failed: { label: "Kadaluarsa / Gagal", color: "var(--destructive)" },
 } satisfies ChartConfig;
 
 const compact = (value: number) =>
@@ -42,8 +42,8 @@ export function RunsChartCard() {
 	return (
 		<Card className="flex min-w-0 flex-col">
 			<CardHeading
-				title="Runs over time"
-				description={`${numberFormat.format(totalRuns)} runs · daily`}
+				title="Aktivitas donasi harian"
+				description={`${numberFormat.format(totalRuns)} transaksi · harian`}
 				action={<Legend />}
 			/>
 			<BarChart

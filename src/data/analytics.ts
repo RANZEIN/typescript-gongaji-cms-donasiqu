@@ -1,9 +1,8 @@
 /**
- * Donnees de demonstration de la page Analytics.
+ * Data demo CMS Crowdfunding Gongaji / DonasiQu (sesuai PRD_Crowdfunding_Gongaji_v0.1).
  *
- * Tout ce que la page affiche vient d'ici : les composants ne contiennent
- * aucun chiffre en dur. Pour brancher une vraie source, remplacer ces
- * constantes par le resultat d'un loader de route.
+ * Seluruh angka, metrik, kategori, dan antrean verifikasi diambil dari sini
+ * sehingga mudah dihubungkan ke REST API backend nantinya.
  */
 
 // ------------------------------------------------------------------ navigation
@@ -20,35 +19,44 @@ export type NavGroup = { title: string; items: NavItem[] };
 
 export const navGroups: NavGroup[] = [
 	{
-		title: "Workspace",
+		title: "Crowdfunding",
 		items: [
-			{ label: "Overview", icon: "ph--house", href: "#" },
-			{ label: "Workflows", icon: "ph--flow-arrow", href: "#" },
-			{ label: "Templates", icon: "ph--squares-four", href: "#", badge: "180" },
-			{ label: "Workflow Builder", icon: "ph--tree-structure", href: "#" },
-			{ label: "AI Configuration", icon: "ph--sparkle", href: "#" },
-			{ label: "Test Run", icon: "ph--play-circle", href: "#" },
-			{ label: "Review Queue", icon: "ph--tray", href: "#" },
-			{ label: "Analytics", icon: "ph--chart-bar", href: "/", current: true },
+			{ label: "Overview", icon: "ph--house", href: "/", current: true },
+			{ label: "Campaign", icon: "ph--megaphone", href: "#", badge: "24" },
+			{
+				label: "Verifikasi KYC / KYB",
+				icon: "ph--identification-card",
+				href: "#",
+				badge: "6",
+			},
+			{ label: "Donasi & Transaksi", icon: "ph--hand-coins", href: "#" },
+			{ label: "Pencairan Dana", icon: "ph--bank", href: "#", badge: "4" },
+			{ label: "Laporan Penggunaan", icon: "ph--file-text", href: "#" },
 		],
 	},
 	{
-		title: "Operations",
+		title: "Operasional",
 		items: [
-			{ label: "Runs & Logs", icon: "ph--list-bullets", href: "#" },
-			{ label: "Exceptions", icon: "ph--warning-circle", href: "#" },
-			{ label: "Connectors", icon: "ph--plugs-connected", href: "#" },
-			{ label: "Data Sources", icon: "ph--database", href: "#" },
+			{
+				label: "Komplain & Risiko",
+				icon: "ph--warning-circle",
+				href: "#",
+				badge: "3",
+			},
+			{ label: "Notifikasi", icon: "ph--bell", href: "#", badge: "12" },
+			{
+				label: "Konten & Konfigurasi",
+				icon: "ph--sliders-horizontal",
+				href: "#",
+			},
 		],
 	},
 	{
-		title: "Administration",
+		title: "Administrasi",
 		items: [
-			{ label: "Team & Permissions", icon: "ph--users-three", href: "#" },
-			{ label: "Notifications", icon: "ph--bell", href: "#", badge: "78" },
-			{ label: "Usage & Billing", icon: "ph--credit-card", href: "#" },
+			{ label: "User & Peran Admin", icon: "ph--users-three", href: "#" },
 			{ label: "Audit Log", icon: "ph--clock-counter-clockwise", href: "#" },
-			{ label: "System Settings", icon: "ph--gear-six", href: "#" },
+			{ label: "Pengaturan Sistem", icon: "ph--gear-six", href: "#" },
 		],
 	},
 ];
@@ -58,30 +66,22 @@ export const navGroups: NavGroup[] = [
 export type Kpi = {
 	label: string;
 	value: string;
-	/** Variation affichee telle quelle (deja signee). */
 	change: string;
-	/** La variation est-elle une bonne nouvelle ? Donne la couleur. */
 	positive: boolean;
 	hint: string;
-	/** Couleur du filet d'accent et de son point : un palier --chart-n. */
 	tone: string;
-	/**
-	 * Barrettes remplies de la jauge, dans l'ordre : [nombre, classe de fond].
-	 * La suite de la jauge (jusqu'a `KPI_TICKS`) est grise.
-	 */
 	ticks: [number, string][];
 };
 
-/** Nombre de barrettes d'une jauge, comme la maquette. */
 export const KPI_TICKS = 78;
 
 export const kpis: Kpi[] = [
 	{
-		label: "Hours saved",
-		value: "412 h",
+		label: "Dana terkumpul",
+		value: "Rp 412,5 jt",
 		change: "+18.2%",
 		positive: true,
-		hint: "vs. previous 30 days",
+		hint: "vs. 30 hari sebelumnya",
 		tone: "bg-chart-1",
 		ticks: [
 			[23, "bg-chart-1"],
@@ -91,20 +91,20 @@ export const kpis: Kpi[] = [
 		],
 	},
 	{
-		label: "Automation rate",
+		label: "Konversi donasi",
 		value: "78.6%",
 		change: "+3.1 pts",
 		positive: true,
-		hint: "Runs with no human step",
+		hint: "View to paid donation",
 		tone: "bg-chart-2",
 		ticks: [[13, "bg-chart-2"]],
 	},
 	{
-		label: "Cost per run",
-		value: "$0.042",
-		change: "−8.0%",
+		label: "Approved campaign",
+		value: "86.4%",
+		change: "+4.5 pts",
 		positive: true,
-		hint: "Model + compute",
+		hint: "Lolos kurasi & moderasi",
 		tone: "bg-chart-4",
 		ticks: [
 			[23, "bg-chart-4"],
@@ -112,17 +112,17 @@ export const kpis: Kpi[] = [
 		],
 	},
 	{
-		label: "Exception rate",
+		label: "Exception pencairan",
 		value: "2.1%",
 		change: "−0.4 pts",
 		positive: true,
-		hint: "Failed or rejected",
+		hint: "Tertunda / revisi dokumen",
 		tone: "bg-chart-5",
 		ticks: [[17, "bg-chart-5"]],
 	},
 ];
 
-// ------------------------------------------------------------ runs over time
+// ------------------------------------------------------- donations over time
 
 export type DailyRuns = {
 	day: string;
@@ -131,7 +131,7 @@ export type DailyRuns = {
 	failed: number;
 };
 
-const runsBySeptemberDay: Array<[number, number, number]> = [
+const transactionsBySeptemberDay: Array<[number, number, number]> = [
 	[4200, 920, 80],
 	[4660, 1020, 90],
 	[5100, 1100, 100],
@@ -164,7 +164,7 @@ const runsBySeptemberDay: Array<[number, number, number]> = [
 	[6410, 1040, 130],
 ];
 
-export const dailyRuns: DailyRuns[] = runsBySeptemberDay.map(
+export const dailyRuns: DailyRuns[] = transactionsBySeptemberDay.map(
 	([automated, reviewed, failed], index) => ({
 		day: `Sep ${index + 1}`,
 		automated,
@@ -178,34 +178,33 @@ export const totalRuns = dailyRuns.reduce(
 	0,
 );
 
-// ---------------------------------------------------------- time saved by team
+// -------------------------------------------------- funds raised by category
 
 export type TeamHours = { team: string; hours: number; color: string };
 
-/** `color` : cle de couleur du graphique jk-board (chart-1..5). */
 export const teamHours: TeamHours[] = [
-	{ team: "Finance", hours: 190, color: "chart-1" },
-	{ team: "Support", hours: 99, color: "chart-5" },
-	{ team: "Sales", hours: 74, color: "chart-2" },
-	{ team: "Operations", hours: 49, color: "chart-3" },
+	{ team: "Tahfidz & Al-Qur'an", hours: 190, color: "chart-1" },
+	{ team: "Kemanusiaan", hours: 99, color: "chart-5" },
+	{ team: "Beasiswa Qursus", hours: 74, color: "chart-2" },
+	{ team: "Wakaf & Sarana", hours: 49, color: "chart-3" },
 ];
 
 export const totalHoursSaved = teamHours.reduce((sum, t) => sum + t.hours, 0);
 
-// ------------------------------------------------- automation rate by workflow
+// ------------------------------------------------ campaign target progress
 
 export type WorkflowRate = { name: string; rate: number; runs: number };
 
 export const workflowRates: WorkflowRate[] = [
-	{ name: "Revenue Sync", rate: 100, runs: 168 },
-	{ name: "Support Ticket Routing", rate: 94, runs: 6240 },
-	{ name: "Invoice Triage", rate: 71, runs: 4812 },
-	{ name: "Lead Qualification", rate: 68, runs: 3390 },
-	{ name: "Customer Refunds", rate: 52, runs: 1204 },
-	{ name: "PO Matching", rate: 31, runs: 812 },
+	{ name: "Beasiswa Hafizh Nusantara", rate: 100, runs: 168 },
+	{ name: "Wakaf Mushaf Pelosok", rate: 94, runs: 6240 },
+	{ name: "Bantuan Kemanusiaan Palestina", rate: 71, runs: 4812 },
+	{ name: "Sedekah Subuh Pendidikan", rate: 68, runs: 3390 },
+	{ name: "Renovasi Rumah Tahfidz", rate: 52, runs: 1204 },
+	{ name: "Operasional Pengajar Qursus", rate: 31, runs: 812 },
 ];
 
-// --------------------------------------------------------- exception reasons
+// --------------------------------------------- verification & disbursement exceptions
 
 export type ExceptionReason = {
 	reason: string;
@@ -214,11 +213,23 @@ export type ExceptionReason = {
 };
 
 export const exceptionReasons: ExceptionReason[] = [
-	{ reason: "PO not found", count: 64, severity: "destructive" },
-	{ reason: "Low confidence: vendor", count: 41, severity: "warning" },
-	{ reason: "Duplicate invoice", count: 22, severity: "warning" },
-	{ reason: "Connector auth expired", count: 18, severity: "destructive" },
-	{ reason: "Amount mismatch", count: 12, severity: "primary" },
+	{
+		reason: "Bukti penggunaan dana belum lengkap",
+		count: 64,
+		severity: "destructive",
+	},
+	{ reason: "Dokumen KYC / KYB perlu revisi", count: 41, severity: "warning" },
+	{ reason: "Selisih rincian RAB pencairan", count: 22, severity: "warning" },
+	{
+		reason: "Callback payment gateway tertunda",
+		count: 18,
+		severity: "destructive",
+	},
+	{
+		reason: "Rekening pencairan belum terverifikasi",
+		count: 12,
+		severity: "primary",
+	},
 ];
 
 export const totalExceptions = exceptionReasons.reduce(
@@ -226,4 +237,4 @@ export const totalExceptions = exceptionReasons.reduce(
 	0,
 );
 
-export const numberFormat = new Intl.NumberFormat("en-US");
+export const numberFormat = new Intl.NumberFormat("id-ID");

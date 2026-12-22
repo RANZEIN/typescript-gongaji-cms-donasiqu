@@ -10,11 +10,11 @@ export function ExceptionReasonsCard() {
 	return (
 		<Card className="flex min-w-0 flex-col">
 			<CardHeading
-				title="Top exception reasons"
-				description={`${totalExceptions} exceptions · 30 days`}
+				title="Antrean exception & revisi"
+				description={`${totalExceptions} kasus · 30 hari`}
 				action={
 					<Link href="#" className="text-sm">
-						View all
+						Lihat semua
 					</Link>
 				}
 			/>

@@ -10,10 +10,11 @@ import { numberFormat, workflowRates } from "#/data/analytics";
 import { CardHeading } from "./card-heading";
 
 const filters = [
-	{ id: "all", label: "All workflows" },
-	{ id: "finance", label: "Finance" },
-	{ id: "support", label: "Support" },
-	{ id: "sales", label: "Sales" },
+	{ id: "all", label: "Semua kategori" },
+	{ id: "tahfidz", label: "Tahfidz & Al-Qur'an" },
+	{ id: "kemanusiaan", label: "Kemanusiaan" },
+	{ id: "qursus", label: "Beasiswa Qursus" },
+	{ id: "wakaf", label: "Wakaf & Sarana" },
 ];
 
 /** Un taux eleve est bon : vert au-dessus de 90 %, orange sous 60 %. */
@@ -27,13 +28,13 @@ export function AutomationRateCard() {
 	return (
 		<Card className="flex min-w-0 flex-col">
 			<CardHeading
-				title="Automation rate by workflow"
-				description="Share of runs finished without a person"
+				title="Progres target campaign aktif"
+				description="Persentase dana terkumpul terhadap target RAB"
 				action={
 					<Select
-						aria-label="Filter workflows"
+						aria-label="Filter kategori"
 						defaultSelectedKey="all"
-						className="w-40"
+						className="w-44"
 					>
 						<SelectTrigger size="sm" />
 						<SelectContent items={filters}>
@@ -54,7 +55,7 @@ export function AutomationRateCard() {
 							<span className="truncate text-foreground">{w.name}</span>
 							<span className="text-muted-foreground tabular-nums sm:hidden">
 								<span className="text-foreground">{w.rate}%</span> ·{" "}
-								{numberFormat.format(w.runs)} runs
+								{numberFormat.format(w.runs)} donatur
 							</span>
 						</div>
 						<Meter
@@ -67,8 +68,8 @@ export function AutomationRateCard() {
 						<span className="hidden w-12 text-right text-foreground tabular-nums sm:block">
 							{w.rate}%
 						</span>
-						<span className="hidden w-22 text-right text-muted-foreground tabular-nums sm:block">
-							{numberFormat.format(w.runs)} runs
+						<span className="hidden w-26 text-right text-muted-foreground tabular-nums sm:block">
+							{numberFormat.format(w.runs)} donatur
 						</span>
 					</li>
 				))}

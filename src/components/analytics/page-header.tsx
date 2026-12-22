@@ -8,9 +8,9 @@ import {
 import { Switch } from "#/components/jk/switch";
 
 const periods = [
-	{ id: "7d", label: "Last 7 days" },
-	{ id: "30d", label: "Last 30 days" },
-	{ id: "90d", label: "Last 90 days" },
+	{ id: "7d", label: "7 hari terakhir" },
+	{ id: "30d", label: "30 hari terakhir" },
+	{ id: "90d", label: "90 hari terakhir" },
 ];
 
 export function PageHeader() {
@@ -18,10 +18,11 @@ export function PageHeader() {
 		<div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
 			<div className="flex flex-col gap-1">
 				<h1 className="text-base font-medium tracking-tight text-title-foreground">
-					Analytics
+					Overview Crowdfunding
 				</h1>
 				<p className="text-sm text-muted-foreground">
-					How much work Axon is doing — and where it still needs people.
+					Ringkasan penggalangan dana, antrean verifikasi KYC/KYB, pencairan,
+					dan kepatuhan laporan DonasiQu.
 				</p>
 			</div>
 
@@ -45,7 +46,7 @@ export function PageHeader() {
 					</SelectContent>
 				</Select>
 				<Switch size="xs" className="gap-x-2 text-sm">
-					Compare
+					Bandingkan
 				</Switch>
 				<Button variant="outline" size="sm" className="ms-auto sm:ms-0">
 					<span
